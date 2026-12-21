@@ -1,0 +1,12 @@
+---
+title: "捷普势头强劲还是天弘更具折让？机构解析2027年AI硬件投资优选"
+date: "2026-12-21"
+source: "友商动态-天弘Celestica"
+original_url: "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQeUJkRU0ySWJxZGpEcVJzbWlnQzBQQUd5bm1menRxck9hTmtUek5rM0gtZzdsOVVHLWlhd2hyS0tWQWVpSUVWbFpUYzhwcFNVQ3M4aWRoS0liQ0FSRjBjV2ppUGVKNTl6bk9jMWp3TG96N01malh5enoycUU3NXZKTFhEdS1ZdklYVlVkRjJBLTZsNGM1LU9LT1ZvSi1hcWxzc0JmY3F4UkdCaXZlUlV1a0MxVWlJaVpCdUlFOXZZSkVWc2ZPemVVaUU3d093OVNua0xMMnB3?oc=5"
+---
+
+# 捷普势头强劲还是天弘更具折让？机构解析2027年AI硬件投资优选
+
+近日，财经媒体24/7 Wall St.发布了一份关于电子制造服务巨头捷普（Jabil）与天弘（Celestica）的深度市场对比分析。报告指出，捷普目前在市场上展现出更强劲的发展势头，而天弘则在估值上更具价格折让优势。随着人工智能基础设施需求的持续增长，这两家企业均被视为布局2027年AI硬件市场的重要标的。市场分析师正密切关注两家公司在AI服务器制造、供应链整合及未来盈利能力方面的表现，以评估其长期投资价值。
+
+[阅读原文](https://news.google.com/rss/articles/CBMi1gFBVV95cUxQeUJkRU0ySWJxZGpEcVJzbWlnQzBQQUd5bm1menRxck9hTmtUek5rM0gtZzdsOVVHLWlhd2hyS0tWQWVpSUVWbFpUYzhwcFNVQ3M4aWRoS0liQ0FSRjBjV2ppUGVKNTl6bk9jMWp3TG96N01malh5enoycUU3NXZKTFhEdS1ZdklYVlVkRjJBLTZsNGM1LU9LT1ZvSi1hcWxzc0JmY3F4UkdCaXZlUlV1a0MxVWlJaVpCdUlFOXZZSkVWc2ZPemVVaUU3d093OVNua0xMMnB3?oc=5)

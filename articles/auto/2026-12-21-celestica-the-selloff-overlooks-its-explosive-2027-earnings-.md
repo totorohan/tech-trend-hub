@@ -1,0 +1,12 @@
+---
+title: "分析称天弘近期遭抛售，市场低估其2027年盈利潜力"
+date: "2026-12-21"
+source: "友商动态-天弘Celestica"
+original_url: "https://news.google.com/rss/articles/CBMirwFBVV95cUxNdWdDdVlKSVF4LUVNb2pUWk8ybE9xTl9CcDJYemFSU0VMMzVMZWVvalZVVGdpTEVCTlFwU19mZ19oVG5OU1hmdEx4WUlSV3ViWXRHMXgwZFY1dWZXbDJHR3ZoWE1Hb3JHSDZ5b3N6bEs4MTJJbDNscmZ6ME5OOXhEODJqdWlwNnZldkhGLTBYME5NZXpRYUp4b1RieGZ6bndBaWhEQkZicWtYWVJlYjRv?oc=5"
+---
+
+# 分析称天弘近期遭抛售，市场低估其2027年盈利潜力
+
+近日，资本市场对电子制造服务商天弘（Celestica，纽交所代码：CLS）的股票进行了抛售。相关行业分析指出，此次抛售行情明显忽视了该公司在未来几年的增长势头，特别是其在2027年展现出的爆发式盈利潜力。作为重要的科技硬件与供应链服务提供商，天弘近年来的业务布局与财务预期持续受到机构投资者的关注，其长期盈利能力仍具备上升空间。
+
+[阅读原文](https://news.google.com/rss/articles/CBMirwFBVV95cUxNdWdDdVlKSVF4LUVNb2pUWk8ybE9xTl9CcDJYemFSU0VMMzVMZWVvalZVVGdpTEVCTlFwU19mZ19oVG5OU1hmdEx4WUlSV3ViWXRHMXgwZFY1dWZXbDJHR3ZoWE1Hb3JHSDZ5b3N6bEs4MTJJbDNscmZ6ME5OOXhEODJqdWlwNnZldkhGLTBYME5NZXpRYUp4b1RieGZ6bndBaWhEQkZicWtYWVJlYjRv?oc=5)

@@ -1,0 +1,12 @@
+---
+title: "富士康受益于人工智能需求推动，营收实现增长"
+date: "2026-12-21"
+source: "友商动态-富士康/鸿海"
+original_url: "https://news.google.com/rss/articles/CBMipgFBVV95cUxQVHUyT3VPSTYwbWxpay1rNEg0V0hjcHdqdGIydFVnNjRQTXVhb05mSERiQVFYbWl6VUpBM3pXVDJuZEZoOGJQX1FoQ2JoYlF1cXRBbWQySXJNd3liQzNXNmtEV1NBZ2MyTUNMQnlCWlQ5RzR4MlBUNWRvaFdpWTRiR0J3T2tSeElQREE1RS1SRkl0M1htOHhQUFhjTnNUVnFzbzVrR1NR?oc=5"
+---
+
+# 富士康受益于人工智能需求推动，营收实现增长
+
+近日，鸿海精密（富士康）公布了最新财务数据，得益于全球市场对人工智能（AI）相关硬件与设备强劲需求的推动，公司整体营收实现了上升。与此同时，受利率持续上升等宏观经济因素影响，房地产市场则呈现出放缓态势。作为全球领先的电子代工巨头，富士康的业绩表现进一步凸显了当前科技产业在AI浪潮驱动下的增长韧性，以及不同经济板块在利率环境变化下的分化趋势。
+
+[阅读原文](https://news.google.com/rss/articles/CBMipgFBVV95cUxQVHUyT3VPSTYwbWxpay1rNEg0V0hjcHdqdGIydFVnNjRQTXVhb05mSERiQVFYbWl6VUpBM3pXVDJuZEZoOGJQX1FoQ2JoYlF1cXRBbWQySXJNd3liQzNXNmtEV1NBZ2MyTUNMQnlCWlQ5RzR4MlBUNWRvaFdpWTRiR0J3T2tSeElQREE1RS1SRkl0M1htOHhQUFhjTnNUVnFzbzVrR1NR?oc=5)
