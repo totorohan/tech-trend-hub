@@ -8,10 +8,15 @@ from pathlib import Path
 import feedparser
 
 # 读取环境变量（从 GitHub Secrets 注入）
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
-OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
-MODEL_NAME = os.getenv("MODEL_NAME", "gpt-4o-mini")
-FEISHU_WEBHOOK = os.getenv("FEISHU_WEBHOOK", "")
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
+OPENAI_BASE_URL = (
+    os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1")
+    .strip()
+    .strip("[]()")
+    .rstrip("/")
+)
+MODEL_NAME = os.getenv("MODEL_NAME", "gpt-4o-mini").strip()
+FEISHU_WEBHOOK = os.getenv("FEISHU_WEBHOOK", "").strip().strip("[]()")
 
 OUTPUT_DIR = Path("articles/auto")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
