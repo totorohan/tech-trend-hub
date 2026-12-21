@@ -17,6 +17,10 @@ FEISHU_WEBHOOK = os.getenv("FEISHU_WEBHOOK", "").strip().strip("[]()")
 # 你的 GitHub Pages 站点根地址
 SITE_BASE_URL = "https://totorohan.github.io/tech-trend-hub"
 
+# 控量设置：每个源每天最多 2 条，全站每天最多 8 条
+MAX_PER_FEED = 2
+MAX_TOTAL_PER_DAY = 8
+
 OUTPUT_MD_DIR = Path("articles/auto")
 OUTPUT_HTML_DIR = Path("articles/html")
 OUTPUT_MD_DIR.mkdir(parents=True, exist_ok=True)
@@ -40,29 +44,32 @@ def slugify(text):
     return text[:60] if text else f"post-{int(time.time())}"
 
 
-def matches_keywords(title, summary, keywords):
-    if title.strip().lower().startswith("sponsored:"):
-        return False
+def matches_keywords(title, summary, keywords, exclude_keywords):
     combined = f"{title} {summary}".lower()
+    # 第一道漏斗：命中黑名单排除词直接丢弃
+    if any(ex.lower() in combined for ex in exclude_keywords):
+        return False
+    # 必须命中至少一个关注关键词
     return any(kw.lower() in combined for kw in keywords)
 
 
 def call_llm_news_summary(title, summary, source_name):
-    """返回 {"title": "中文标题", "content": "中文新闻正文"}"""
+    """返回 {"title": "中文标题", "content": "中文新闻正文", "skip": False}"""
     if not OPENAI_API_KEY:
-        return {"title": title, "content": summary}
+        return {"title": title, "content": summary, "skip": False}
 
-    prompt = f"""你是一位科技与产业新闻编辑。请将以下英文行业资讯翻译并整理为简洁的新闻快讯。
+    prompt = f"""你是一位科技与产业新闻编辑。请评估并整理以下行业资讯为简洁的中文新闻快讯。
 
 来源：{source_name}
-英文标题：{title}
-英文摘要：{summary}
+原始标题：{title}
+原始摘要：{summary}
 
 要求：
 1. 只输出一个合法的 JSON 对象，不要包含任何 Markdown 代码块标记（如 ```json）或多余解释。
-2. JSON 必须包含两个字段：
-   - "title": 准确、简洁的中文新闻标题
-   - "content": 100~200字的中文新闻正文，只陈述客观新闻事实，不要加“制造与工程视角”“业务沟通弹药”或任何点评。
+2. JSON 必须包含三个字段：
+   - "skip": 布尔值。如果该新闻属于纯粹的股价波动、涨跌停播报、广告软文、播客/活动预告、招聘、无关诉讼，或没有实质业务/技术/财报/产品信息的公关通稿，则设为 true；如果对数据中心、光通信、AI 基础设施、供应链或友商财报/产品有实质参考价值，则设为 false。
+   - "title": 准确、简洁的中文新闻标题（若为中文则保持精炼）。
+   - "content": 100~200字的中文新闻正文，只陈述客观新闻事实，不要加点评、视角或话术。
 """
     payload = {
         "model": MODEL_NAME,
@@ -87,11 +94,12 @@ def call_llm_news_summary(title, summary, source_name):
                 try:
                     parsed = json.loads(raw)
                     return {
+                        "skip": bool(parsed.get("skip", False)),
                         "title": str(parsed.get("title", title)).strip(),
                         "content": str(parsed.get("content", summary)).strip()
                     }
                 except json.JSONDecodeError:
-                    return {"title": title, "content": raw}
+                    return {"skip": False, "title": title, "content": raw}
         except urllib.error.HTTPError as e:
             err_text = e.read().decode("utf-8", errors="ignore")
             print(f"第 {attempt + 1} 次请求失败 (HTTP {e.code}): {err_text[:200]}")
@@ -249,10 +257,9 @@ def send_feishu_notification(items, today):
         })
         elements.append({"tag": "hr"})
 
-    today_url = f"{SITE_BASE_URL}/articles/html/{today}.html"
     elements.append({
         "tag": "markdown",
-        "content": f"🌐 [查看今日网页版]({today_url}) | 📚 [历史日报目录]({SITE_BASE_URL}/)"
+        "content": f"🌐 [打开网站首页]({SITE_BASE_URL}/)"
     })
 
     payload = {
@@ -277,28 +284,39 @@ def send_feishu_notification(items, today):
 def main():
     config = json.loads(Path("sources.json").read_text(encoding="utf-8"))
     keywords = config["keywords"]
+    exclude_keywords = config.get("exclude_keywords", [])
     feeds = config["feeds"]
     seen = load_seen_urls()
     new_items = []
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     for feed_info in feeds:
+        if len(new_items) >= MAX_TOTAL_PER_DAY:
+            print(f"已达到每日总上限 {MAX_TOTAL_PER_DAY} 条，停止继续抓取。")
+            break
+
         print(f"正在抓取: {feed_info['name']} ...")
         parsed = feedparser.parse(feed_info["url"])
         count = 0
         for entry in parsed.entries:
-            if count >= 3:
+            if count >= MAX_PER_FEED or len(new_items) >= MAX_TOTAL_PER_DAY:
                 break
             link = entry.get("link", "")
             if not link or link in seen:
                 continue
             title = entry.get("title", "")
             summary = re.sub(r"<[^>]+>", "", entry.get("summary", entry.get("description", ""))).strip()
-            if not matches_keywords(title, summary, keywords):
+            if not matches_keywords(title, summary, keywords, exclude_keywords):
                 continue
 
             print(f"命中关键词: {title}")
             news = call_llm_news_summary(title, summary, feed_info["name"])
+            seen.add(link)
+
+            if news.get("skip"):
+                print(f"AI 判定为杂讯，已跳过: {title}")
+                continue
+
             cn_title = news["title"]
             cn_content = news["content"]
 
@@ -317,7 +335,6 @@ original_url: "{link}"
 [阅读原文]({link})
 """
             (OUTPUT_MD_DIR / filename).write_text(md_content, encoding="utf-8")
-            seen.add(link)
             new_items.append({
                 "cn_title": cn_title,
                 "cn_content": cn_content,
@@ -333,7 +350,7 @@ original_url: "{link}"
         send_feishu_notification(new_items, today)
         print(f"共新增 {len(new_items)} 条新闻，已生成 {html_file} 并更新 index.html、推送飞书。")
     else:
-        print("今日无符合关键词的新文章。")
+        print("今日无符合条件的新文章。")
 
 
 if __name__ == "__main__":
