@@ -1,3 +1,4 @@
+import html
 import json
 import os
 import re
@@ -7,14 +8,16 @@ from datetime import datetime, timezone
 from pathlib import Path
 import feedparser
 
-# 读取并自动清洗环境变量（避免多复制空格、换行或方括号）
+# 读取并自动清洗环境变量
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
 OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").strip().strip("[]()").rstrip("/")
 MODEL_NAME = os.getenv("MODEL_NAME", "gemini-3.5-flash-lite").strip()
 FEISHU_WEBHOOK = os.getenv("FEISHU_WEBHOOK", "").strip().strip("[]()")
 
-OUTPUT_DIR = Path("articles/auto")
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+OUTPUT_MD_DIR = Path("articles/auto")
+OUTPUT_HTML_DIR = Path("articles/html")
+OUTPUT_MD_DIR.mkdir(parents=True, exist_ok=True)
+OUTPUT_HTML_DIR.mkdir(parents=True, exist_ok=True)
 HISTORY_FILE = Path("scripts/seen_urls.json")
 
 
@@ -35,34 +38,33 @@ def slugify(text):
 
 
 def matches_keywords(title, summary, keywords):
-    # 自动跳过 Sponsored 软文广告
     if title.strip().lower().startswith("sponsored:"):
         return False
     combined = f"{title} {summary}".lower()
     return any(kw.lower() in combined for kw in keywords)
 
 
-def call_llm_translate_and_summarize(title, summary, link, source_name):
+def call_llm_news_summary(title, summary, source_name):
+    """返回 {"title": "中文标题", "content": "中文新闻正文"}"""
     if not OPENAI_API_KEY:
-        return f"### {title}\n\n（未配置 LLM API Key，仅保留原文摘要）\n\n{summary}"
+        return {"title": title, "content": summary}
 
-    prompt = f"""你是一位资深电子制造产品经理兼大客户业务专家。请将以下英文行业资讯翻译为中文，并提炼成适合内部团队学习的《3分钟技术速递》。
+    prompt = f"""你是一位科技与产业新闻编辑。请将以下英文行业资讯翻译并整理为简洁的新闻快讯。
 
 来源：{source_name}
 英文标题：{title}
 英文摘要：{summary}
-原文链接：{link}
 
-请严格按以下 Markdown 结构输出（语言精炼硬核，不要废话）：
-1. **中文标题**：简洁专业
-2. **核心译文摘要**：将原文核心事实准确翻译成中文（120-200字）
-3. **制造与工程视角**：分析该趋势对 PCBA/高速互联、光模块(CPO/NPO)、液冷或 L10/L11 整机柜交付意味着什么
-4. **业务沟通弹药**：给业务员 1-2 句可以直接拿去和客户沟通的话术或切入点
+要求：
+1. 只输出一个合法的 JSON 对象，不要包含任何 Markdown 代码块标记（如 ```json）或多余解释。
+2. JSON 必须包含两个字段：
+   - "title": 准确、简洁的中文新闻标题
+   - "content": 100~200字的中文新闻正文，只陈述客观新闻事实，不要加“制造与工程视角”“业务沟通弹药”或任何点评。
 """
     payload = {
         "model": MODEL_NAME,
         "messages": [{"role": "user", "content": prompt}],
-        "temperature": 0.3
+        "temperature": 0.2
     }
     req = urllib.request.Request(
         f"{OPENAI_BASE_URL}/chat/completions",
@@ -74,24 +76,97 @@ def call_llm_translate_and_summarize(title, summary, link, source_name):
         method="POST"
     )
     for attempt in range(3):
-      try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
-          data = json.loads(resp.read().decode("utf-8"))
-          return data["choices"][0]["message"]["content"].strip()
-      except urllib.error.HTTPError as e:
-        err_text = e.read().decode("utf-8", errors="ignore")
-        print(
-            f"第 {attempt + 1} 次请求失败 (HTTP {e.code}): {err_text[:200]}"
-        )
-        if e.code in (429, 500, 502, 503, 504) and attempt < 2:
-          wait_sec = (attempt + 1) * 10
-          print(f"服务器繁忙，等待 {wait_sec} 秒后自动重试...")
-          time.sleep(wait_sec)
-          continue
-        raise
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                raw = data["choices"][0]["message"]["content"].strip()
+                # 清理可能意外包裹的 ```json 标记
+                raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.IGNORECASE).strip()
+                try:
+                    parsed = json.loads(raw)
+                    return {
+                        "title": str(parsed.get("title", title)).strip(),
+                        "content": str(parsed.get("content", summary)).strip()
+                    }
+                except json.JSONDecodeError:
+                    return {"title": title, "content": raw}
+        except urllib.error.HTTPError as e:
+            err_text = e.read().decode("utf-8", errors="ignore")
+            print(f"第 {attempt + 1} 次请求失败 (HTTP {e.code}): {err_text[:200]}")
+            if e.code in (429, 500, 502, 503, 504) and attempt < 2:
+                wait_sec = (attempt + 1) * 10
+                print(f"服务器繁忙，等待 {wait_sec} 秒后自动重试...")
+                time.sleep(wait_sec)
+                continue
+            raise
 
 
-def send_feishu_notification(items):
+def generate_html_digest(today, items):
+    """生成新闻卡片风格的 HTML 日报文件"""
+    cards_html = []
+    for item in items:
+        safe_title = html.escape(item["cn_title"])
+        safe_content = html.escape(item["cn_content"]).replace("\n", "<br>")
+        safe_source = html.escape(item["source"])
+        safe_link = html.escape(item["link"], quote=True)
+        cards_html.append(f"""
+        <article class="card">
+            <div class="meta">{safe_source}</div>
+            <h2><a href="{safe_link}" target="_blank" rel="noopener">{safe_title}</a></h2>
+            <p>{safe_content}</p>
+            <a class="read-more" href="{safe_link}" target="_blank" rel="noopener">阅读原文 →</a>
+        </article>""")
+
+    page_html = f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>每日行业新闻速递 - {today}</title>
+    <style>
+        body {{
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #f5f7fa;
+            color: #1f2937;
+            margin: 0;
+            padding: 24px 16px;
+            line-height: 1.65;
+        }}
+        .container {{ max-width: 760px; margin: 0 auto; }}
+        header {{ margin-bottom: 24px; border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }}
+        header h1 {{ font-size: 24px; margin: 0 0 6px 0; color: #111827; }}
+        header .date {{ font-size: 14px; color: #6b7280; }}
+        .card {{
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }}
+        .meta {{ font-size: 12px; color: #2563eb; font-weight: 600; margin-bottom: 6px; }}
+        .card h2 {{ font-size: 18px; margin: 0 0 10px 0; }}
+        .card h2 a {{ color: #111827; text-decoration: none; }}
+        .card h2 a:hover {{ color: #2563eb; }}
+        .card p {{ font-size: 15px; color: #374151; margin: 0 0 12px 0; }}
+        .read-more {{ font-size: 13px; color: #2563eb; text-decoration: none; font-weight: 500; }}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>每日行业新闻速递</h1>
+            <div class="date">{today} · 共 {len(items)} 条新资讯</div>
+        </header>
+        {''.join(cards_html)}
+    </div>
+</body>
+</html>"""
+    html_path = OUTPUT_HTML_DIR / f"{today}.html"
+    html_path.write_text(page_html, encoding="utf-8")
+    return html_path
+
+
+def send_feishu_notification(items, today):
     if not FEISHU_WEBHOOK or not items:
         return
     elements = []
@@ -99,9 +174,9 @@ def send_feishu_notification(items):
         elements.append({
             "tag": "markdown",
             "content": (
-                f"**{idx}. [{item['source']}]**\n"
-                f"{item['content']}\n\n"
-                f"🔗 [点击查看原文]({item['link']})"
+                f"**{idx}. {item['cn_title']}**\n"
+                f"{item['cn_content']}\n"
+                f"*{item['source']}* · [查看原文]({item['link']})"
             )
         })
         if idx < len(items):
@@ -111,7 +186,7 @@ def send_feishu_notification(items):
         "msg_type": "interactive",
         "card": {
             "header": {
-                "title": {"tag": "plain_text", "content": f"📡 每日行业情报 ({datetime.now().strftime('%Y-%m-%d')})"},
+                "title": {"tag": "plain_text", "content": f"📰 每日行业新闻 ({today})"},
                 "template": "blue"
             },
             "elements": elements
@@ -150,35 +225,40 @@ def main():
                 continue
 
             print(f"命中关键词: {title}")
-            translated_md = call_llm_translate_and_summarize(title, summary, link, feed_info["name"])
+            news = call_llm_news_summary(title, summary, feed_info["name"])
+            cn_title = news["title"]
+            cn_content = news["content"]
+
+            # 同步保存一份简洁的 Markdown 备份
             filename = f"{today}-{slugify(title)}.md"
             md_content = f"""---
-title: "{title.replace('"', "'")}"
+title: "{cn_title.replace('"', "'")}"
 date: "{today}"
 source: "{feed_info['name']}"
-category: "{feed_info['category']}"
 original_url: "{link}"
 ---
 
-{translated_md}
+# {cn_title}
 
----
-> 原文链接：[{link}]({link})
+{cn_content}
+
+[阅读原文]({link})
 """
-            (OUTPUT_DIR / filename).write_text(md_content, encoding="utf-8")
+            (OUTPUT_MD_DIR / filename).write_text(md_content, encoding="utf-8")
             seen.add(link)
             new_items.append({
-                "title": title,
+                "cn_title": cn_title,
+                "cn_content": cn_content,
                 "source": feed_info["name"],
-                "link": link,
-                "content": translated_md
+                "link": link
             })
             count += 1
 
     save_seen_urls(seen)
     if new_items:
-        send_feishu_notification(new_items)
-        print(f"共新增 {len(new_items)} 篇文章并已推送飞书中文卡片。")
+        html_file = generate_html_digest(today, new_items)
+        send_feishu_notification(new_items, today)
+        print(f"共新增 {len(new_items)} 条新闻，已生成 {html_file} 并推送飞书。")
     else:
         print("今日无符合关键词的新文章。")
 
