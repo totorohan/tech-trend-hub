@@ -75,9 +75,15 @@ def call_llm_translate_and_summarize(title, summary, link, source_name):
         },
         method="POST"
     )
-    with urllib.request.urlopen(req, timeout=60) as resp:
+    try:
+      with urllib.request.urlopen(req, timeout=60) as resp:
         data = json.loads(resp.read().decode("utf-8"))
         return data["choices"][0]["message"]["content"].strip()
+    except urllib.error.HTTPError as e:
+      print(f"请求地址: {req.full_url}")
+      print(f"模型名称: {MODEL_NAME}")
+      print(f"错误详情: {e.read().decode('utf-8', errors='ignore')}")
+      raise
 
 
 def send_feishu_notification(items):
