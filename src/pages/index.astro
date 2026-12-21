@@ -1,0 +1,135 @@
+---
+// 自动读取 articles/auto 目录下的所有 Markdown 文章
+const allPosts = await Astro.glob('../../articles/auto/*.md');
+const sortedPosts = allPosts.sort((a, b) =>
+  new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime()
+);
+---
+
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech Trend Hub | AI 与数据中心趋势</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #64748b;
+        --accent: #2563eb;
+        --border: #e2e8f0;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+      }
+      .navbar {
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
+        padding: 16px 24px;
+      }
+      .nav-inner {
+        max-width: 820px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .brand {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .container {
+        max-width: 820px;
+        margin: 32px auto;
+        padding: 0 20px;
+      }
+      .hero {
+        margin-bottom: 28px;
+      }
+      .hero h1 {
+        font-size: 28px;
+        margin: 0 0 8px 0;
+      }
+      .hero p {
+        color: var(--muted);
+        margin: 0;
+        font-size: 15px;
+      }
+      .post-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px 24px;
+        margin-bottom: 16px;
+        transition: box-shadow 0.2s ease;
+      }
+      .post-card:hover {
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      }
+      .meta {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .post-card h2 {
+        font-size: 19px;
+        margin: 0 0 8px 0;
+      }
+      .post-card h2 a {
+        color: var(--text);
+        text-decoration: none;
+      }
+      .post-card h2 a:hover {
+        color: var(--accent);
+      }
+      .source-tag {
+        display: inline-block;
+        font-size: 12px;
+        color: var(--accent);
+        background: #eff6ff;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-right: 8px;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-inner">
+        <a class="brand" href="/tech-trend-hub/">📡 Tech Trend Hub</a>
+        <span style="font-size: 13px; color: var(--muted);">AI · 光通信 · 数据中心</span>
+      </div>
+    </nav>
+
+    <main class="container">
+      <section class="hero">
+        <h1>行业前沿趋势速递</h1>
+        <p>每日自动抓取全球核心技术媒体与社区动态，提炼核心事实，共收录 {sortedPosts.length} 篇文章。</p>
+      </section>
+
+      {sortedPosts.map((post) => {
+        const slug = post.file.split('/').pop()?.replace(/\.md$/, '');
+        return (
+          <article class="post-card">
+            <div class="meta">
+              <span class="source-tag">{post.frontmatter.source || '行业资讯'}</span>
+              <span>{post.frontmatter.date}</span>
+            </div>
+            <h2>
+              <a href={`/tech-trend-hub/posts/${slug}/`}>{post.frontmatter.title}</a>
+            </h2>
+          </article>
+        );
+      })}
+    </main>
+  </body>
+</html>
