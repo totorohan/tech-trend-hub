@@ -1,0 +1,135 @@
+{
+
+Copy path
+
+keywords
+:
+[
+
+Copy path
+0
+:
+"AI"
+
+Copy path
+1
+:
+"data center"
+
+Copy path
+2
+:
+"infrastructure"
+
+Copy path
+3
+:
+"liquid cooling"
+
+Copy path
+4
+:
+"rack"
+
+Copy path
+5
+:
+"CPO"
+
+Copy path
+6
+:
+"NPO"
+
+Copy path
+7
+:
+"optical"
+
+Copy path
+8
+:
+"800G"
+
+Copy path
+9
+:
+"1.6T"
+
+Copy path
+10
+:
+"silicon photonics"
+
+Copy path
+11
+:
+"co-packaged"
+
+Copy path
+12
+:
+"switch"
+
+Copy path
+13
+:
+"supernode"
+
+Copy path
+14
+:
+"scale up"
+
+Copy path
+15
+:
+"scale out"
+
+Copy path
+
+feeds
+:
+[
+
+Copy path
+
+0
+:
+{
+
+Copy path
+name
+:
+"Data Center Dynamics (DCD)"
+
+Copy path
+url
+:
+"https://www.datacenterdynamics.com/en/rss/"
+
+Copy path
+category
+:
+"数据中心与超节点"
+
+Copy path
+
+1
+:
+{
+
+Copy path
+name
+:
+"Open Compute Project (OCP) Blog"
+
+Copy path
+url
+:
+"https://www.opencompute.org/blog/rss.xml"
+
+Copy path
+category
+:
+"数据中心与超节点"
