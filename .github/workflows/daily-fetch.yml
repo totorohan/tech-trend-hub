@@ -1,0 +1,41 @@
+name: Daily Tech Trend Auto Fetch
+
+on:
+  schedule:
+    # 每天 UTC 00:00 运行，即北京时间早上 08:00
+    - cron: '0 0 * * *'
+  workflow_dispatch: # 允许你在网页上手动点一次按钮立即测试
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取仓库代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Python 环境
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装依赖
+        run: pip install feedparser
+
+      - name: 运行抓取与翻译脚本
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
+          MODEL_NAME: ${{ secrets.MODEL_NAME }}
+          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+        run: python scripts/fetch_and_translate.py
+
+      - name: 提交新文章到仓库
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add articles/auto scripts/seen_urls.json
+          git diff --staged --quiet || git commit -m "chore: auto fetch daily tech trends"
+          git push
