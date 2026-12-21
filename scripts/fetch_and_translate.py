@@ -14,6 +14,9 @@ OPENAI_BASE_URL = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").stri
 MODEL_NAME = os.getenv("MODEL_NAME", "gemini-3.5-flash-lite").strip()
 FEISHU_WEBHOOK = os.getenv("FEISHU_WEBHOOK", "").strip().strip("[]()")
 
+# 你的 GitHub Pages 站点根地址
+SITE_BASE_URL = "https://totorohan.github.io/tech-trend-hub"
+
 OUTPUT_MD_DIR = Path("articles/auto")
 OUTPUT_HTML_DIR = Path("articles/html")
 OUTPUT_MD_DIR.mkdir(parents=True, exist_ok=True)
@@ -80,7 +83,6 @@ def call_llm_news_summary(title, summary, source_name):
             with urllib.request.urlopen(req, timeout=60) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 raw = data["choices"][0]["message"]["content"].strip()
-                # 清理可能意外包裹的 ```json 标记
                 raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.IGNORECASE).strip()
                 try:
                     parsed = json.loads(raw)
@@ -102,7 +104,7 @@ def call_llm_news_summary(title, summary, source_name):
 
 
 def generate_html_digest(today, items):
-    """生成新闻卡片风格的 HTML 日报文件"""
+    """生成当天的新闻卡片 HTML 日报文件"""
     cards_html = []
     for item in items:
         safe_title = html.escape(item["cn_title"])
@@ -133,6 +135,8 @@ def generate_html_digest(today, items):
             line-height: 1.65;
         }}
         .container {{ max-width: 760px; margin: 0 auto; }}
+        .nav {{ margin-bottom: 16px; }}
+        .nav a {{ font-size: 14px; color: #2563eb; text-decoration: none; }}
         header {{ margin-bottom: 24px; border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }}
         header h1 {{ font-size: 24px; margin: 0 0 6px 0; color: #111827; }}
         header .date {{ font-size: 14px; color: #6b7280; }}
@@ -153,6 +157,7 @@ def generate_html_digest(today, items):
 </head>
 <body>
     <div class="container">
+        <div class="nav"><a href="../../index.html">← 返回历史日报目录</a></div>
         <header>
             <h1>每日行业新闻速递</h1>
             <div class="date">{today} · 共 {len(items)} 条新资讯</div>
@@ -164,6 +169,69 @@ def generate_html_digest(today, items):
     html_path = OUTPUT_HTML_DIR / f"{today}.html"
     html_path.write_text(page_html, encoding="utf-8")
     return html_path
+
+
+def generate_index_page():
+    """扫描所有历史 HTML 日报，自动生成根目录总导航 index.html"""
+    html_files = sorted(OUTPUT_HTML_DIR.glob("*.html"), reverse=True)
+    list_items = []
+    for f in html_files:
+        date_str = f.stem
+        list_items.append(
+            f'<a class="item" href="articles/html/{f.name}">'
+            f'<span class="date">{date_str}</span>'
+            f'<span class="arrow">查看当日新闻 →</span>'
+            f'</a>'
+        )
+    content = "\n".join(list_items) if list_items else '<p class="empty">暂无日报记录，运行抓取脚本后将自动生成。</p>'
+
+    index_html = f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>行业新闻速递归档</title>
+    <style>
+        body {{
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #f5f7fa;
+            color: #1f2937;
+            margin: 0;
+            padding: 32px 16px;
+        }}
+        .container {{ max-width: 680px; margin: 0 auto; }}
+        header {{ margin-bottom: 24px; }}
+        header h1 {{ font-size: 26px; margin: 0 0 8px 0; color: #111827; }}
+        header p {{ font-size: 14px; color: #6b7280; margin: 0; }}
+        .item {{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            text-decoration: none;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            transition: transform 0.15s ease;
+        }}
+        .item:hover {{ transform: translateY(-1px); }}
+        .date {{ font-size: 16px; font-weight: 600; color: #111827; }}
+        .arrow {{ font-size: 14px; color: #2563eb; }}
+        .empty {{ color: #6b7280; font-size: 14px; }}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📡 行业新闻速递归档</h1>
+            <p>AI 与数据中心基础设施前沿资讯 · 每日自动更新</p>
+        </header>
+        {content}
+    </div>
+</body>
+</html>"""
+    Path("index.html").write_text(index_html, encoding="utf-8")
 
 
 def send_feishu_notification(items, today):
@@ -179,8 +247,13 @@ def send_feishu_notification(items, today):
                 f"*{item['source']}* · [查看原文]({item['link']})"
             )
         })
-        if idx < len(items):
-            elements.append({"tag": "hr"})
+        elements.append({"tag": "hr"})
+
+    today_url = f"{SITE_BASE_URL}/articles/html/{today}.html"
+    elements.append({
+        "tag": "markdown",
+        "content": f"🌐 [查看今日网页版]({today_url}) | 📚 [历史日报目录]({SITE_BASE_URL}/)"
+    })
 
     payload = {
         "msg_type": "interactive",
@@ -229,7 +302,6 @@ def main():
             cn_title = news["title"]
             cn_content = news["content"]
 
-            # 同步保存一份简洁的 Markdown 备份
             filename = f"{today}-{slugify(title)}.md"
             md_content = f"""---
 title: "{cn_title.replace('"', "'")}"
@@ -257,8 +329,9 @@ original_url: "{link}"
     save_seen_urls(seen)
     if new_items:
         html_file = generate_html_digest(today, new_items)
+        generate_index_page()
         send_feishu_notification(new_items, today)
-        print(f"共新增 {len(new_items)} 条新闻，已生成 {html_file} 并推送飞书。")
+        print(f"共新增 {len(new_items)} 条新闻，已生成 {html_file} 并更新 index.html、推送飞书。")
     else:
         print("今日无符合关键词的新文章。")
 
