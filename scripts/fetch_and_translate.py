@@ -73,14 +73,21 @@ def call_llm_translate_and_summarize(title, summary, link, source_name):
         },
         method="POST"
     )
-    try:
+    for attempt in range(3):
+      try:
         with urllib.request.urlopen(req, timeout=60) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            return data["choices"][0]["message"]["content"].strip()
-    except urllib.error.HTTPError as e:
-        print(f"请求地址: {req.full_url}")
-        print(f"模型名称: {MODEL_NAME}")
-        print(f"错误详情: {e.read().decode('utf-8', errors='ignore')}")
+          data = json.loads(resp.read().decode("utf-8"))
+          return data["choices"][0]["message"]["content"].strip()
+      except urllib.error.HTTPError as e:
+        err_text = e.read().decode("utf-8", errors="ignore")
+        print(
+            f"第 {attempt + 1} 次请求失败 (HTTP {e.code}): {err_text[:200]}"
+        )
+        if e.code in (429, 500, 502, 503, 504) and attempt < 2:
+          wait_sec = (attempt + 1) * 10
+          print(f"服务器繁忙，等待 {wait_sec} 秒后自动重试...")
+          time.sleep(wait_sec)
+          continue
         raise
 
 
