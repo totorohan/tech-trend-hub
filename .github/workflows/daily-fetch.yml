@@ -33,9 +33,8 @@ jobs:
         run: python scripts/fetch_and_translate.py
 
       - name: 提交新文章到仓库
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add articles/auto scripts/seen_urls.json
-          git diff --staged --quiet || git commit -m "chore: auto fetch daily tech trends"
-          git push
+      run: |
+        git config --local user.email "action@github.com"
+        git config --local user.name "GitHub Action"
+        git add .
+        git diff --quiet && git diff --staged --quiet || (git commit -m "chore: auto update daily news" && git push)
