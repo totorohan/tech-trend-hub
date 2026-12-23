@@ -1,0 +1,66 @@
+{
+  "updated_at": "2026-Q4",
+  "note": "示例结构化模板（数据口径请每季度结合各云厂季报电话会、Data Center Map 与 DCD 追踪核验更新）",
+  "providers": [
+    {
+      "name": "Microsoft Azure",
+      "region_type": "海外云厂",
+      "capex_trend": "持续高增（重点投入 AI 集群与电力配套）",
+      "core_hubs": ["美国中西部/弗吉尼亚", "欧洲（爱尔兰/北欧）", "东南亚（马来西亚柔佛/新加坡）"],
+      "cooling_focus": "冷板式液冷逐步导入高密度 AI 机架",
+      "network_focus": "400G/800G 以太网与 InfiniBand 并行演进",
+      "latest_highlights": "每季度可补充最新园区投产、GW 级电力协议及年度 CapEx 指引。",
+      "ir_link": "https://www.microsoft.com/en-us/investor"
+    },
+    {
+      "name": "Amazon AWS",
+      "region_type": "海外云厂",
+      "capex_trend": "高位扩张（聚焦自研芯片与液冷数据中心）",
+      "core_hubs": ["美国北弗吉尼亚/俄亥俄", "马来西亚/日本/印度", "欧洲（法兰克福/伦敦）"],
+      "cooling_focus": "混冷架构与新一代机架级液冷方案",
+      "network_focus": "大规模 800G 光互联与自研交换架构",
+      "latest_highlights": "每季度可补充最新 Region 开区、核电/绿电 PPA 与资本开支说明。",
+      "ir_link": "https://ir.aboutamazon.com/"
+    },
+    {
+      "name": "Google Cloud",
+      "region_type": "海外云厂",
+      "capex_trend": "稳步增长（TPU 集群与海底光缆同步推进）",
+      "core_hubs": ["美国爱荷华/内布拉斯加", "芬兰/荷兰", "台湾/新加坡/马来西亚"],
+      "cooling_focus": "成熟液冷 TPU 架构，持续提升 PUE 表现",
+      "network_focus": "OCS 光路交换 + 高速光模块规模部署",
+      "latest_highlights": "每季度可补充 TPU 代际部署、园区环评与资本开支数据。",
+      "ir_link": "https://abc.xyz/investor/"
+    },
+    {
+      "name": "Meta",
+      "region_type": "海外云厂",
+      "capex_trend": "上修聚焦 AI 训练与推理算力中心",
+      "core_hubs": ["美国爱荷华/德州/犹他", "丹麦/爱尔兰", "新加坡"],
+      "cooling_focus": "开放式机架（ORv3）与液冷标准化推进",
+      "network_focus": "RoCEv2 800G 以太网大规模集群",
+      "latest_highlights": "每季度可补充开源硬件动向、超大规模园区开工信息。",
+      "ir_link": "https://investor.atmeta.com/"
+    },
+    {
+      "name": "阿里云",
+      "region_type": "国内云厂",
+      "capex_trend": "聚焦 AI 智算集群与国内核心节点扩容",
+      "core_hubs": ["张北/乌兰察布", "杭州/河源", "新加坡/马来西亚/日本"],
+      "cooling_focus": "浸没式与冷板式液冷多场景落地",
+      "network_focus": "高性能 AI 集群网络与 400G/800G 升级",
+      "latest_highlights": "每季度可补充财报中的资本开支口径及智算中心投产节点。",
+      "ir_link": "https://www.alibabagroup.com/zh-HK/investor-relations"
+    },
+    {
+      "name": "腾讯云 / 字节跳动",
+      "region_type": "国内云厂",
+      "capex_trend": "围绕大模型训练与视频/推理业务持续投入",
+      "core_hubs": ["贵州/河北/广东/长三角", "东南亚（马来西亚/新加坡）"],
+      "cooling_focus": "预制模块化 + 液冷机房加速部署",
+      "network_focus": "白盒交换机与高速光互联持续迭代",
+      "latest_highlights": "每季度可补充公开报道的智算园区规划与海外节点动向。",
+      "ir_link": "https://www.tencent.com/zh-cn/investors.html"
+    }
+  ]
+}
