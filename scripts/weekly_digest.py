@@ -52,7 +52,7 @@ def load_recent_articles(days=7):
 
         # 去掉正文中的一级标题和“阅读原文”链接，保留纯摘要
         clean_body = re.sub(r"^#.*\n+", "", body).strip()
-        clean_body = re.sub(r"[阅读原文]\(.*?\)", "", clean_body).strip()
+        clean_body = re.sub(r"\[阅读原文\]\(.*?\)", "", clean_body).strip()
 
         articles.append({
             "date": date_str,
@@ -88,7 +88,12 @@ def call_llm_weekly_digest(articles, start_date, end_date):
    - ## 二、云厂与数据中心建设
    - ## 三、液冷散热与光通信/CPO 进展
    - ## 四、友商动态与下周关注点
-3. 直接输出 Markdown 正文，不要包含 ```markdown 代码块标记。
+3. 直接输出 Markdown 正文，不要在最外层包裹 ```markdown 代码块标记。
+4. 图示可视化要求：
+   - 请在周报中自然插入 **2 个** Mermaid 图表（使用标准的 ```mermaid 代码块包裹），帮助读者直观理解：
+     * 在「## 一、核心趋势总览」后，插入一个 **pie 饼图**，展示本周 {len(articles)} 条动态在各分类（如友商情报、云厂与数据中心、液冷与基础设施、光通信与网络等）中的条数分布。
+     * 在「## 二、云厂与数据中心建设」或「## 三、液冷散热与光通信/CPO 进展」中，插入一个 **flowchart LR 流程图**，展示本周核心技术演进或产业链驱动关系（节点文字简洁，建议用双引号包裹中文节点，如 A["算力需求暴增"]）。
+   - Mermaid 语法必须严格合法，不要在图表代码块里夹杂多余解释。
 """
     payload = {
         "model": MODEL_NAME,
@@ -123,8 +128,15 @@ def send_feishu_weekly_card(title, digest_md, slug, article_count):
         return
     post_url = f"{SITE_BASE_URL}/posts/{slug}/"
 
+    # 过滤掉飞书不支持渲染的 Mermaid 代码块，引导去网站看图
+    clean_digest_for_feishu = re.sub(
+        r"```mermaid[\s\S]*?```",
+        "*（📊 此处含可视化图表，请点击下方按钮前往网站查看）*",
+        digest_md,
+    )
+
     # 按二级标题 "## " 拆分成独立区块，彻底去掉飞书不支持的 "##" 符号
-    sections = re.split(r"\n?##\s+", digest_md.strip())
+    sections = re.split(r"\n?##\s+", clean_digest_for_feishu.strip())
     elements = [
         {
             "tag": "div",
