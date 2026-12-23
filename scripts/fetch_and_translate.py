@@ -4,7 +4,7 @@ import os
 import re
 import time
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import feedparser
 
@@ -20,6 +20,7 @@ SITE_BASE_URL = "https://totorohan.github.io/tech-trend-hub"
 # 控量设置：每个源每天最多 2 条，全站每天最多 8 条
 MAX_PER_FEED = 2
 MAX_TOTAL_PER_DAY = 8
+MAX_ARTICLE_AGE_DAYS = 7
 
 OUTPUT_MD_DIR = Path("articles/auto")
 OUTPUT_HTML_DIR = Path("articles/html")
@@ -67,9 +68,9 @@ def call_llm_news_summary(title, summary, source_name):
 要求：
 1. 只输出一个合法的 JSON 对象，不要包含任何 Markdown 代码块标记（如 ```json）或多余解释。
 2. JSON 必须包含三个字段：
-   - "skip": 布尔值。如果该新闻属于纯粹的股价波动、涨跌停播报、广告软文、播客/活动预告、招聘、无关诉讼，或没有实质业务/技术/财报/产品信息的公关通稿，则设为 true；如果对数据中心、光通信、AI 基础设施、供应链或友商财报/产品有实质参考价值，则设为 false。
-   - "title": 准确、简洁的中文新闻标题（若为中文则保持精炼）。
-   - "content": 100~200字的中文新闻正文，只陈述客观新闻事实，不要加点评、视角或话术。
+  - "skip": 布尔值。如果该新闻属于纯粹的股价波动、涨跌停播报、广告软文、播客/活动预告、招聘、无关诉讼，或没有实质业务/技术/财报/产品信息的公关通稿，则设为 true；如果对数据中心、光通信、AI 基础设施、供应链或友商财报/产品有实质参考价值，则设为 false。
+  - "title": 准确、简洁的中文新闻标题（若为中文则保持精炼）。
+  - "content": 100~200字的中文新闻正文，只陈述客观新闻事实，不要加点评、视角或话术。
 """
     payload = {
         "model": MODEL_NAME,
@@ -288,7 +289,8 @@ def main():
     feeds = config["feeds"]
     seen = load_seen_urls()
     new_items = []
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    now_utc = datetime.now(timezone.utc)
+    today = now_utc.strftime("%Y-%m-%d")
 
     for feed_info in feeds:
         if len(new_items) >= MAX_TOTAL_PER_DAY:
@@ -304,6 +306,14 @@ def main():
             link = entry.get("link", "")
             if not link or link in seen:
                 continue
+
+            # 过滤超过 7 天的旧资讯
+            time_struct = entry.get("published_parsed") or entry.get("updated_parsed")
+            if time_struct:
+                pub_dt = datetime(*time_struct[:6], tzinfo=timezone.utc)
+                if now_utc - pub_dt > timedelta(days=MAX_ARTICLE_AGE_DAYS):
+                    continue
+
             title = entry.get("title", "")
             summary = re.sub(r"<[^>]+>", "", entry.get("summary", entry.get("description", ""))).strip()
             if not matches_keywords(title, summary, keywords, exclude_keywords):
