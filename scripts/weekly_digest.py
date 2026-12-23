@@ -52,7 +52,7 @@ def load_recent_articles(days=7):
 
         # 去掉正文中的一级标题和“阅读原文”链接，保留纯摘要
         clean_body = re.sub(r"^#.*\n+", "", body).strip()
-        clean_body = re.sub(r"\[阅读原文\]\(.*?\)", "", clean_body).strip()
+        clean_body = re.sub(r"[阅读原文]\(.*?\)", "", clean_body).strip()
 
         articles.append({
             "date": date_str,
@@ -84,16 +84,17 @@ def call_llm_weekly_digest(articles, start_date, end_date):
 请基于上述事实撰写一份精炼、高信息密度的《本周行业趋势观察》中文周报（Markdown 格式），要求：
 1. 严格基于给定素材，不要编造未提及的数据或公司事件。
 2. 结构包含以下 4 个二级标题板块（如果某一板块本周无素材，可简短注明“本周暂无重点新增动态”）：
-   - ## 一、核心趋势总览（用 3 条 bullet 概括本周最值得关注的变化）
-   - ## 二、云厂与数据中心建设
-   - ## 三、液冷散热与光通信/CPO 进展
-   - ## 四、友商动态与下周关注点
+  - ## 一、核心趋势总览（用 3 条 bullet 概括本周最值得关注的变化）
+  - ## 二、云厂与数据中心建设
+  - ## 三、液冷散热与光通信/CPO 进展
+  - ## 四、友商动态与下周关注点
 3. 直接输出 Markdown 正文，不要在最外层包裹 ```markdown 代码块标记。
 4. 图示可视化要求：
-   - 请在周报中自然插入 **2 个** Mermaid 图表（使用标准的 ```mermaid 代码块包裹），帮助读者直观理解：
-     * 在「## 一、核心趋势总览」后，插入一个 **pie 饼图**，展示本周 {len(articles)} 条动态在各分类（如友商情报、云厂与数据中心、液冷与基础设施、光通信与网络等）中的条数分布。
-     * 在「## 二、云厂与数据中心建设」或「## 三、液冷散热与光通信/CPO 进展」中，插入一个 **flowchart LR 流程图**，展示本周核心技术演进或产业链驱动关系（节点文字简洁，建议用双引号包裹中文节点，如 A["算力需求暴增"]）。
-   - Mermaid 语法必须严格合法，不要在图表代码块里夹杂多余解释。
+  - 请在周报中自然插入 **2 个** Mermaid 图表（使用标准的 ```mermaid 代码块包裹），帮助读者直观理解：
+    - 在「## 一、核心趋势总览」后，插入一个 **pie 饼图**，展示本周 {len(articles)} 条动态在各分类（如友商情报、云厂与数据中心、液冷与基础设施、光通信与网络等）中的条数分布。
+    - 在「## 二、云厂与数据中心建设」或「## 三、液冷散热与光通信/CPO 进展」中，插入一个 **flowchart LR 流程图**，展示本周核心技术演进或产业链驱动关系（节点文字简洁，建议用双引号包裹中文节点，如 A["算力需求暴增"]）。
+  - Mermaid 代码块内必须全部使用英文半角双引号 "" 和英文冒号 :，禁止使用中文引号和中文冒号。
+  - Mermaid 语法必须严格合法，不要在图表代码块里夹杂多余解释。
 """
     payload = {
         "model": MODEL_NAME,
@@ -114,7 +115,7 @@ def call_llm_weekly_digest(articles, start_date, end_date):
             with urllib.request.urlopen(req, timeout=90) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 raw = data["choices"][0]["message"]["content"].strip()
-                raw = re.sub(r"^```(?:markdown|md)?\s*|\s*```$", "", raw, flags=re.IGNORECASE).strip()
+                raw = re.sub(r"^```(?:markdown|md)?\s*\n|\n\s*```$", "", raw, flags=re.IGNORECASE).strip()
                 return raw
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503, 504) and attempt < 2:
@@ -214,28 +215,4 @@ def main():
     print(f"共读取到 {len(articles)} 篇近 7 天文章，正在生成每周综述...")
     digest_body = call_llm_weekly_digest(articles, start_date, end_date)
 
-    title = f"本周 AI 与数据中心趋势观察（{start_date} ~ {end_date}）"
-    slug = f"{end_date}-weekly-digest"
-    md_path = ARTICLES_DIR / f"{slug}.md"
-
-    md_content = f"""---
-title: "{title}"
-date: "{end_date}"
-source: "每周深度综述"
-category: "每周深度整合"
-original_url: "{SITE_BASE_URL}/"
----
-
-# {title}
-
-> 本周报基于过去 7 天收录的 **{len(articles)}** 条行业资讯自动提炼生成。
-
-{digest_body}
-"""
-    md_path.write_text(md_content, encoding="utf-8")
-    send_feishu_weekly_card(title, digest_body, slug, len(articles))
-    print(f"周报已生成：{md_path}，并已推送飞书新版卡片。")
-
-
-if __name__ == "__main__":
-    main()
+    title = f"本周 AI 与数据中心趋势观察（{start
