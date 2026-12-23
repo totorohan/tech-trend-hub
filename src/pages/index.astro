@@ -1,9 +1,29 @@
 ---
 // 自动读取 articles/auto 目录下的所有 Markdown 文章
 const allPosts = await Astro.glob('../../articles/auto/*.md');
-const sortedPosts = allPosts.sort((a, b) =>
-  new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime()
-);
+const processedPosts = allPosts
+  .map((post) => {
+    const fm = post.frontmatter || {};
+    const slug = post.file.split('/').pop()?.replace(/\.md$/, '') || '';
+    // 兼容旧文章：没有 category 字段时自动按 source 归类
+    let category = fm.category;
+    if (!category) {
+      const src = fm.source || '';
+      if (src.includes('友商')) category = '友商情报';
+      else if (src.includes('每周')) category = '每周深度整合';
+      else category = '数据中心';
+    }
+    return {
+      slug,
+      title: fm.title || slug,
+      date: fm.date || '',
+      source: fm.source || '行业资讯',
+      category
+    };
+  })
+  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+const categories = ['全部', ...Array.from(new Set(processedPosts.map((p) => p.category)))];
 ---
 
 <html lang="zh-CN">
@@ -52,7 +72,7 @@ const sortedPosts = allPosts.sort((a, b) =>
         padding: 0 20px;
       }
       .hero {
-        margin-bottom: 28px;
+        margin-bottom: 20px;
       }
       .hero h1 {
         font-size: 28px;
@@ -62,6 +82,52 @@ const sortedPosts = allPosts.sort((a, b) =>
         color: var(--muted);
         margin: 0;
         font-size: 15px;
+      }
+      .toolbar {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      #search-input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        font-size: 14px;
+        background: var(--card);
+        color: var(--text);
+        outline: none;
+      }
+      #search-input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .tab-btn {
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--muted);
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .tab-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .tab-btn.active {
+        background: var(--accent);
+        color: #ffffff;
+        border-color: var(--accent);
+        font-weight: 500;
       }
       .post-card {
         background: var(--card);
@@ -78,10 +144,14 @@ const sortedPosts = allPosts.sort((a, b) =>
         font-size: 13px;
         color: var(--muted);
         margin-bottom: 6px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
       }
       .post-card h2 {
         font-size: 19px;
-        margin: 0 0 8px 0;
+        margin: 0 0 4px 0;
       }
       .post-card h2 a {
         color: var(--text);
@@ -90,15 +160,26 @@ const sortedPosts = allPosts.sort((a, b) =>
       .post-card h2 a:hover {
         color: var(--accent);
       }
-      .source-tag {
+      .category-tag {
         display: inline-block;
         font-size: 12px;
         color: var(--accent);
         background: #eff6ff;
         padding: 2px 8px;
         border-radius: 4px;
-        margin-right: 8px;
-        font-weight: 500;
+        font-weight: 600;
+      }
+      .source-tag {
+        display: inline-block;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      #empty-tip {
+        display: none;
+        text-align: center;
+        color: var(--muted);
+        padding: 40px 0;
+        font-size: 14px;
       }
     </style>
   </head>
@@ -113,23 +194,78 @@ const sortedPosts = allPosts.sort((a, b) =>
     <main class="container">
       <section class="hero">
         <h1>行业前沿趋势速递</h1>
-        <p>每日自动抓取全球核心技术媒体与社区动态，提炼核心事实，共收录 {sortedPosts.length} 篇文章。</p>
+        <p>每日自动抓取全球核心技术媒体与社区动态，提炼核心事实，共收录 {processedPosts.length} 篇文章。</p>
       </section>
 
-      {sortedPosts.map((post) => {
-        const slug = post.file.split('/').pop()?.replace(/\.md$/, '');
-        return (
-          <article class="post-card">
+      <section class="toolbar">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="搜索标题、友商或关键词（如：华勤 / 天弘 / 智邦 / 液冷 / CPO）..."
+        />
+        <div class="tabs">
+          {categories.map((cat, idx) => (
+            <button class={`tab-btn ${idx === 0 ? 'active' : ''}`} data-filter={cat}>
+              {cat}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <div id="post-list">
+        {processedPosts.map((post) => (
+          <article
+            class="post-card"
+            data-category={post.category}
+            data-search={`${post.title} ${post.source} ${post.category}`.toLowerCase()}
+          >
             <div class="meta">
-              <span class="source-tag">{post.frontmatter.source || '行业资讯'}</span>
-              <span>{post.frontmatter.date}</span>
+              <span class="category-tag">{post.category}</span>
+              <span class="source-tag">{post.source}</span>
+              <span>· {post.date}</span>
             </div>
             <h2>
-              <a href={`/tech-trend-hub/posts/${slug}/`}>{post.frontmatter.title}</a>
+              <a href={`/tech-trend-hub/posts/${post.slug}/`}>{post.title}</a>
             </h2>
           </article>
-        );
-      })}
+        ))}
+      </div>
+
+      <p id="empty-tip">没有找到匹配的文章，换个关键词或分类试试。</p>
     </main>
+
+    <script>
+      const input = document.getElementById('search-input');
+      const buttons = document.querySelectorAll('.tab-btn');
+      const cards = document.querySelectorAll('#post-list .post-card');
+      const emptyTip = document.getElementById('empty-tip');
+      let currentCat = '全部';
+
+      function applyFilter() {
+        const kw = (input.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const matchCat = currentCat === '全部' || card.dataset.category === currentCat;
+          const matchKw = !kw || card.dataset.search.includes(kw);
+          const show = matchCat && matchKw;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount += 1;
+        });
+
+        emptyTip.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentCat = btn.dataset.filter;
+          applyFilter();
+        });
+      });
+
+      input.addEventListener('input', applyFilter);
+    </script>
   </body>
 </html>
