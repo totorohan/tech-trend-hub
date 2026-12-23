@@ -129,7 +129,8 @@
       "url": "https://news.google.com/rss/search?q=%E6%96%B0%E5%8D%8E%E4%B8%89+H3C+%E8%B4%A2%E6%8A%A5+OR+%E4%BA%A4%E6%8D%A2%E6%9C%BA+OR+CPO&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
     }
   ]
-},{
+},
+{
       "name": "云厂数据中心-AWS/微软/Google/Meta",
       "category": "云厂与数据中心",
       "url": "https://news.google.com/rss/search?q=(AWS+OR+Microsoft+OR+Google+OR+Meta)+(%22data+center%22+OR+CapEx+OR+campus+OR+gigawatt)&hl=en-US&gl=US&ceid=US:en"
@@ -149,3 +150,5 @@
       "category": "光通信与网络",
       "url": "https://news.google.com/rss/search?q=(CPO+OR+%22co-packaged+optics%22+OR+1.6T+OR+800G)+(switch+OR+Broadcom+OR+optical)&hl=en-US&gl=US&ceid=US:en"
     }
+ ]
+}
