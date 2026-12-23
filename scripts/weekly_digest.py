@@ -121,74 +121,6 @@ def call_llm_weekly_digest(articles, start_date, end_date):
 def send_feishu_weekly_card(title, digest_md, slug, article_count):
     if not FEISHU_WEBHOOK:
         return
-    # 飞书卡片截取核心前 900 字做预览，引导点击网站看全文
-    preview = digest_md[:900] + ("..." if len(digest_md) > 900 else "")
-    post_url = f"{SITE_BASE_URL}/posts/{slug}/"
-
-    payload = {
-        "msg_type": "interactive",
-        "card": {
-            "header": {
-                "title": {"tag": "plain_text", "content": f"📊 {title}"},
-                "template": "purple"
-            },
-            "elements": [
-                {
-                    "tag": "markdown",
-                    "content": f"本期基于过去 7 天 **{article_count}** 条动态自动提炼：\n\n{preview}"
-                },
-                {"tag": "hr"},
-                {
-                    "tag": "markdown",
-                    "content": f"👉 [点击阅读完整周报]({post_url}) · 🌐 [返回 Tech Trend Hub]({SITE_BASE_URL}/)"
-                }
-            ]
-        }
-    }
-    req = urllib.request.Request(
-        FEISHU_WEBHOOK,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST"
-    )
-    urllib.request.urlopen(req, timeout=20)
-
-
-def main():
-    now_utc = datetime.now(timezone.utc)
-    end_date = now_utc.strftime("%Y-%m-%d")
-    start_date = (now_utc - timedelta(days=7)).strftime("%Y-%m-%d")
-
-    articles = load_recent_articles(days=7)
-    if not articles:
-        print("过去 7 天无每日快讯，跳过本周综述生成。")
-        return
-
-    print(f"共读取到 {len(articles)} 篇近 7 天文章，正在生成每周综述...")
-    digest_body = call_llm_weekly_digest(articles, start_date, end_date)
-
-    title = f"本周 AI 与数据中心趋势观察（{start_date} ~ {end_date}）"
-    slug = f"{end_date}-weekly-digest"
-    md_path = ARTICLES_DIR / f"{slug}.md"
-
-    md_content = f"""---
-title: "{title}"
-date: "{end_date}"
-source: "每周深度综述"
-category: "每周深度整合"
-original_url: "{SITE_BASE_URL}/"
----
-
-# {title}
-
-> 本周报基于过去 7 天收录的 **{len(articles)}** 条行业资讯自动提炼生成。
-
-{digest_body}
-"""
-    md_path.write_text(md_content, encoding="utf-8")
-    def send_feishu_weekly_card(title, digest_md, slug, article_count):
-    if not FEISHU_WEBHOOK:
-        return
     post_url = f"{SITE_BASE_URL}/posts/{slug}/"
 
     # 按二级标题 "## " 拆分成独立区块，彻底去掉飞书不支持的 "##" 符号
@@ -255,6 +187,43 @@ original_url: "{SITE_BASE_URL}/"
         method="POST"
     )
     urllib.request.urlopen(req, timeout=20)
+
+
+def main():
+    now_utc = datetime.now(timezone.utc)
+    end_date = now_utc.strftime("%Y-%m-%d")
+    start_date = (now_utc - timedelta(days=7)).strftime("%Y-%m-%d")
+
+    articles = load_recent_articles(days=7)
+    if not articles:
+        print("过去 7 天无每日快讯，跳过本周综述生成。")
+        return
+
+    print(f"共读取到 {len(articles)} 篇近 7 天文章，正在生成每周综述...")
+    digest_body = call_llm_weekly_digest(articles, start_date, end_date)
+
+    title = f"本周 AI 与数据中心趋势观察（{start_date} ~ {end_date}）"
+    slug = f"{end_date}-weekly-digest"
+    md_path = ARTICLES_DIR / f"{slug}.md"
+
+    md_content = f"""---
+title: "{title}"
+date: "{end_date}"
+source: "每周深度综述"
+category: "每周深度整合"
+original_url: "{SITE_BASE_URL}/"
+---
+
+# {title}
+
+> 本周报基于过去 7 天收录的 **{len(articles)}** 条行业资讯自动提炼生成。
+
+{digest_body}
+"""
+    md_path.write_text(md_content, encoding="utf-8")
+    send_feishu_weekly_card(title, digest_body, slug, len(articles))
+    print(f"周报已生成：{md_path}，并已推送飞书新版卡片。")
+
 
 if __name__ == "__main__":
     main()
