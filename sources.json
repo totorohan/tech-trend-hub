@@ -107,47 +107,47 @@
     {
       "name": "友商动态-华勤技术",
       "category": "友商情报",
-      "url": "https://news.google.com/rss/search?q=%E5%8D%8E%E5%8B%A4%E6%8A%80%E6%9C%AF+%E8%B4%A2%E6%8A%A5+OR+%E7%94%B5%E8%AF%9D%E4%BC%9A%E8%AE%AE+OR+%E8%B6%85%E8%8A%82%E7%82%B9&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
+      "url": "https://news.google.com/rss/search?q=%E5%8D%8E%E5%8B%A4%E6%8A%80%E6%9C%AF+%E8%B4%A2%E6%8A%A5+OR+%E7%94%B5%E8%AF%9D%E4%BC%9A%E8%AE%AE+OR+%E8%B6%85%E8%8A%82%E7%82%B9+when:7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
     },
     {
       "name": "友商动态-天弘Celestica",
       "category": "友商情报",
-      "url": "https://news.google.com/rss/search?q=Celestica+earnings+OR+800G+OR+switch&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://news.google.com/rss/search?q=Celestica+earnings+OR+800G+OR+switch+when:7d&hl=en-US&gl=US&ceid=US:en"
     },
     {
       "name": "友商动态-智邦Accton",
       "category": "友商情报",
-      "url": "https://news.google.com/rss/search?q=%E6%99%BA%E9%82%A6+2345+%E6%B3%95%E8%AA%AA%E6%9C%83+OR+%E8%B2%A1%E5%A0%B1+OR+800G&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
+      "url": "https://news.google.com/rss/search?q=%E6%99%BA%E9%82%A6+2345+%E6%B3%95%E8%AA%AA%E6%9C%83+OR+%E8%B2%A1%E5%A0%B1+OR+800G+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
     },
     {
       "name": "友商动态-富士康/鸿海",
       "category": "友商情报",
-      "url": "https://news.google.com/rss/search?q=Foxconn+%22AI+server%22+OR+earnings+OR+revenue&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://news.google.com/rss/search?q=Foxconn+%22AI+server%22+OR+earnings+OR+revenue+when:7d&hl=en-US&gl=US&ceid=US:en"
     },
     {
       "name": "友商动态-新华三H3C",
       "category": "友商情报",
-      "url": "https://news.google.com/rss/search?q=%E6%96%B0%E5%8D%8E%E4%B8%89+H3C+%E8%B4%A2%E6%8A%A5+OR+%E4%BA%A4%E6%8D%A2%E6%9C%BA+OR+CPO&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
+      "url": "https://news.google.com/rss/search?q=%E6%96%B0%E5%8D%8E%E4%B8%89+H3C+%E8%B4%A2%E6%8A%A5+OR+%E4%BA%A4%E6%8D%A2%E6%9C%BA+OR+CPO+when:7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
     },
     {
       "name": "云厂数据中心-AWS/微软/Google/Meta",
       "category": "云厂与数据中心",
-      "url": "https://news.google.com/rss/search?q=(AWS+OR+Microsoft+OR+Google+OR+Meta)+(%22data+center%22+OR+CapEx+OR+campus+OR+gigawatt)&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://news.google.com/rss/search?q=(AWS+OR+Microsoft+OR+Google+OR+Meta)+(%22data+center%22+OR+CapEx+OR+campus+OR+gigawatt)+when:7d&hl=en-US&gl=US&ceid=US:en"
     },
     {
       "name": "国内云厂-阿里/腾讯/字节",
       "category": "云厂与数据中心",
-      "url": "https://news.google.com/rss/search?q=(%E9%98%BF%E9%87%8C%E4%BA%91+OR+%E8%85%BE%E8%AE%AF%E4%BA%91+OR+%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8)+(%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83+OR+%E6%99%BA%E7%AE%97+OR+%E8%B5%84%E6%9C%AC%E5%BC%80%E6%94%AF)&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
+      "url": "https://news.google.com/rss/search?q=(%E9%98%BF%E9%87%8C%E4%BA%91+OR+%E8%85%BE%E8%AE%AF%E4%BA%91+OR+%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8)+(%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83+OR+%E6%99%BA%E7%AE%97+OR+%E8%B5%84%E6%9C%AC%E5%BC%80%E6%94%AF)+when:7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
     },
     {
       "name": "技术前沿-液冷与散热",
       "category": "液冷与基础设施",
-      "url": "https://news.google.com/rss/search?q=(%22liquid+cooling%22+OR+%22cold+plate%22+OR+CDU)+%22data+center%22&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://news.google.com/rss/search?q=(%22liquid+cooling%22+OR+%22cold+plate%22+OR+CDU)+%22data+center%22+when:7d&hl=en-US&gl=US&ceid=US:en"
     },
     {
       "name": "技术前沿-CPO与1.6T光互联",
       "category": "光通信与网络",
-      "url": "https://news.google.com/rss/search?q=(CPO+OR+%22co-packaged+optics%22+OR+1.6T+OR+800G)+(switch+OR+Broadcom+OR+optical)&hl=en-US&gl=US&ceid=US:en"
+      "url": "https://news.google.com/rss/search?q=(CPO+OR+%22co-packaged+optics%22+OR+1.6T+OR+800G)+(switch+OR+Broadcom+OR+optical)+when:7d&hl=en-US&gl=US&ceid=US:en"
     }
   ]
 }
