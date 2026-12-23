@@ -1,4 +1,5 @@
-{"exclude_keywords": [
+{
+  "exclude_keywords": [
     "sponsored",
     "advertisement",
     "podcast",
@@ -127,10 +128,8 @@
       "name": "友商动态-新华三H3C",
       "category": "友商情报",
       "url": "https://news.google.com/rss/search?q=%E6%96%B0%E5%8D%8E%E4%B8%89+H3C+%E8%B4%A2%E6%8A%A5+OR+%E4%BA%A4%E6%8D%A2%E6%9C%BA+OR+CPO&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
-    }
-  ]
-},
-{
+    },
+    {
       "name": "云厂数据中心-AWS/微软/Google/Meta",
       "category": "云厂与数据中心",
       "url": "https://news.google.com/rss/search?q=(AWS+OR+Microsoft+OR+Google+OR+Meta)+(%22data+center%22+OR+CapEx+OR+campus+OR+gigawatt)&hl=en-US&gl=US&ceid=US:en"
