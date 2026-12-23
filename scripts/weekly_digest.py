@@ -186,9 +186,75 @@ original_url: "{SITE_BASE_URL}/"
 {digest_body}
 """
     md_path.write_text(md_content, encoding="utf-8")
-    send_feishu_weekly_card(title, digest_body, slug, len(articles))
-    print(f"周报已生成：{md_path}，并已推送飞书紫色卡片。")
+    def send_feishu_weekly_card(title, digest_md, slug, article_count):
+    if not FEISHU_WEBHOOK:
+        return
+    post_url = f"{SITE_BASE_URL}/posts/{slug}/"
 
+    # 按二级标题 "## " 拆分成独立区块，彻底去掉飞书不支持的 "##" 符号
+    sections = re.split(r"\n?##\s+", digest_md.strip())
+    elements = [
+        {
+            "tag": "div",
+            "text": {
+                "tag": "lark_md",
+                "content": f"本期基于过去 7 天 **{article_count}** 条动态自动提炼，核心要点如下："
+            }
+        },
+        {"tag": "hr"}
+    ]
+
+    for sec in sections:
+        sec = sec.strip()
+        if not sec:
+            continue
+        lines = sec.splitlines()
+        heading = lines[0].strip()
+        body = "\n".join(lines[1:]).strip()
+        # 限制单个板块长度避免卡片过长
+        if len(body) > 450:
+            body = body[:450].rsplit("\n", 1)[0] + "\n*（更多详情请点击下方按钮阅读完整周报）*"
+        elements.append({
+            "tag": "markdown",
+            "content": f"**📌 {heading}**\n{body}"
+        })
+        elements.append({"tag": "hr"})
+
+    elements.append({
+        "tag": "action",
+        "actions": [
+            {
+                "tag": "button",
+                "text": {"tag": "plain_text", "content": "阅读完整周报"},
+                "type": "primary",
+                "url": post_url
+            },
+            {
+                "tag": "button",
+                "text": {"tag": "plain_text", "content": "打开网站首页"},
+                "type": "default",
+                "url": f"{SITE_BASE_URL}/"
+            }
+        ]
+    })
+
+    payload = {
+        "msg_type": "interactive",
+        "card": {
+            "header": {
+                "title": {"tag": "plain_text", "content": f"📊 {title}"},
+                "template": "indigo"
+            },
+            "elements": elements
+        }
+    }
+    req = urllib.request.Request(
+        FEISHU_WEBHOOK,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST"
+    )
+    urllib.request.urlopen(req, timeout=20)
 
 if __name__ == "__main__":
     main()
