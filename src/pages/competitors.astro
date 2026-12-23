@@ -1,0 +1,122 @@
+---
+import data from '../data/competitors.json';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>友商地图 - Tech Trend Hub</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f5f7fa;
+      color: #1f2937;
+      margin: 0;
+      padding: 0 16px 48px;
+      line-height: 1.6;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: #4b5563;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+    nav a:hover { background: #e5e7eb; color: #111827; }
+    nav a.active { background: #2563eb; color: #fff; }
+    header { margin-bottom: 20px; }
+    header h1 { font-size: 26px; margin: 0 0 8px; color: #111827; }
+    .meta-bar { font-size: 13px; color: #6b7280; background: #fff; padding: 10px 14px; border-radius: 8px; border: 1px solid #e5e7eb; }
+    .table-wrap {
+      margin-top: 20px;
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      overflow-x: auto;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 820px; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #e5e7eb; vertical-align: top; font-size: 14px; }
+    th { background: #f8fafc; color: #374151; font-weight: 600; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    .company-name { font-weight: 700; color: #111827; font-size: 15px; }
+    .ticker { font-size: 12px; color: #6b7280; margin-top: 2px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .tag { font-size: 12px; background: #eff6ff; color: #1d4ed8; padding: 2px 7px; border-radius: 4px; }
+    .tag.loc { background: #f3f4f6; color: #374151; }
+    a.link { color: #2563eb; text-decoration: none; font-weight: 500; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href={`${base}/`}>动态速递</a>
+      <a href={`${base}/datacenters/`}>云厂与数据中心</a>
+      <a href={`${base}/competitors/`} class="active">友商地图</a>
+    </nav>
+
+    <header>
+      <h1>🏭 友商地图与产能布局</h1>
+      <div class="meta-bar">
+        数据版本：<strong>{data.updated_at}</strong> · {data.note}
+      </div>
+    </header>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>友商 / 代码</th>
+            <th>定位与大客户</th>
+            <th>核心产品线</th>
+            <th>全球工厂分布</th>
+            <th>产能转移观察</th>
+            <th>核验入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.competitors.map((c) => (
+            <tr>
+              <td>
+                <div class="company-name">{c.name}</div>
+                <div class="ticker">{c.ticker}</div>
+              </td>
+              <td>
+                <div><strong>{c.positioning}</strong></div>
+                <div style="color:#6b7280;font-size:13px;margin-top:4px;">{c.customer_focus}</div>
+              </td>
+              <td>
+                <div class="tags">
+                  {c.core_products.map((prod) => <span class="tag">{prod}</span>)}
+                </div>
+              </td>
+              <td>
+                <div class="tags">
+                  {c.global_factories.map((loc) => <span class="tag loc">{loc}</span>)}
+                </div>
+              </td>
+              <td>{c.overseas_shift}</td>
+              <td><a class="link" href={c.verify_link} target="_blank" rel="noopener">查看 →</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
