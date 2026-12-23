@@ -52,7 +52,7 @@ def load_recent_articles(days=7):
 
         # 去掉正文中的一级标题和“阅读原文”链接，保留纯摘要
         clean_body = re.sub(r"^#.*\n+", "", body).strip()
-        clean_body = re.sub(r"[阅读原文]\(.*?\)", "", clean_body).strip()
+        clean_body = re.sub(r"\[阅读原文\]\(.*?\)", "", clean_body).strip()
 
         articles.append({
             "date": date_str,
@@ -215,4 +215,28 @@ def main():
     print(f"共读取到 {len(articles)} 篇近 7 天文章，正在生成每周综述...")
     digest_body = call_llm_weekly_digest(articles, start_date, end_date)
 
-    title = f"本周 AI 与数据中心趋势观察（{start
+    title = f"本周 AI 与数据中心趋势观察（{start_date} ~ {end_date}）"
+    slug = f"{end_date}-weekly-digest"
+    md_path = ARTICLES_DIR / f"{slug}.md"
+
+    md_content = f"""---
+title: "{title}"
+date: "{end_date}"
+source: "每周深度综述"
+category: "每周深度整合"
+original_url: "{SITE_BASE_URL}/"
+---
+
+# {title}
+
+> 本周报基于过去 7 天收录的 **{len(articles)}** 条行业资讯自动提炼生成。
+
+{digest_body}
+"""
+    md_path.write_text(md_content, encoding="utf-8")
+    send_feishu_weekly_card(title, digest_body, slug, len(articles))
+    print(f"周报已生成：{md_path}，并已推送飞书新版卡片。")
+
+
+if __name__ == "__main__":
+    main()
