@@ -319,12 +319,13 @@ def main():
 
             cn_title = news["title"]
             cn_content = news["content"]
-
+            category = feed_info.get("category", "数据中心")
             filename = f"{today}-{slugify(title)}.md"
             md_content = f"""---
 title: "{cn_title.replace('"', "'")}"
 date: "{today}"
 source: "{feed_info['name']}"
+category: "{category}"
 original_url: "{link}"
 ---
 
