@@ -24,6 +24,7 @@ const processedPosts = allPosts
   .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
 const categories = ['全部', ...Array.from(new Set(processedPosts.map((p) => p.category)))];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <html lang="zh-CN">
@@ -51,7 +52,7 @@ const categories = ['全部', ...Array.from(new Set(processedPosts.map((p) => p.
       .navbar {
         background: var(--card);
         border-bottom: 1px solid var(--border);
-        padding: 16px 24px;
+        padding: 14px 24px;
       }
       .nav-inner {
         max-width: 820px;
@@ -59,12 +60,38 @@ const categories = ['全部', ...Array.from(new Set(processedPosts.map((p) => p.
         display: flex;
         justify-content: space-between;
         align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
       }
       .brand {
         font-size: 18px;
         font-weight: 700;
         color: var(--text);
         text-decoration: none;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .nav-links a {
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--muted);
+        padding: 5px 12px;
+        border-radius: 6px;
+        transition: all 0.15s ease;
+      }
+      .nav-links a:hover {
+        background: #f1f5f9;
+        color: var(--text);
+      }
+      .nav-links a.active {
+        background: #eff6ff;
+        color: var(--accent);
+        font-weight: 600;
       }
       .container {
         max-width: 820px;
@@ -186,8 +213,12 @@ const categories = ['全部', ...Array.from(new Set(processedPosts.map((p) => p.
   <body>
     <nav class="navbar">
       <div class="nav-inner">
-        <a class="brand" href="/tech-trend-hub/">📡 Tech Trend Hub</a>
-        <span style="font-size: 13px; color: var(--muted);">AI · 光通信 · 数据中心</span>
+        <a class="brand" href={`${base}/`}>📡 Tech Trend Hub</a>
+        <div class="nav-links">
+          <a href={`${base}/`} class="active">动态速递</a>
+          <a href={`${base}/datacenters/`}>云厂与数据中心</a>
+          <a href={`${base}/competitors/`}>友商地图</a>
+        </div>
       </div>
     </nav>
 
@@ -225,7 +256,7 @@ const categories = ['全部', ...Array.from(new Set(processedPosts.map((p) => p.
               <span>· {post.date}</span>
             </div>
             <h2>
-              <a href={`/tech-trend-hub/posts/${post.slug}/`}>{post.title}</a>
+              <a href={`${base}/posts/${post.slug}/`}>{post.title}</a>
             </h2>
           </article>
         ))}
