@@ -12,6 +12,7 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content, frontmatter } = post;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <html lang="zh-CN">
@@ -67,12 +68,21 @@ const { Content, frontmatter } = post;
       .article-wrap :global(a) {
         color: #2563eb;
       }
+      .article-wrap :global(.mermaid) {
+        margin: 24px 0;
+        padding: 16px;
+        background: #f8fafc;
+        border-radius: 10px;
+        border: 1px solid #e2e8f0;
+        text-align: center;
+        overflow-x: auto;
+      }
     </style>
   </head>
   <body>
     <nav class="navbar">
       <div class="nav-inner">
-        <a class="back" href="/tech-trend-hub/">← 返回首页列表</a>
+        <a class="back" href={`${base}/`}>← 返回首页列表</a>
       </div>
     </nav>
     <main class="article-wrap">
@@ -82,5 +92,50 @@ const { Content, frontmatter } = post;
       </div>
       <Content />
     </main>
+
+    <script is:inline type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+      function initMermaid() {
+        const preBlocks = document.querySelectorAll('pre');
+        const targets = [];
+
+        preBlocks.forEach((pre) => {
+          const text = (pre.textContent || '').trim();
+          const isMermaidTag =
+            pre.getAttribute('data-language') === 'mermaid' ||
+            pre.querySelector('code.language-mermaid') !== null;
+          const isMermaidContent =
+            /^(pie\s+|flowchart\s+|graph\s+|sequenceDiagram|gantt|timeline)/i.test(text);
+
+          if (isMermaidTag || isMermaidContent) {
+            const cleanText = text
+              .replace(/[“”]/g, '"')
+              .replace(/：/g, ':');
+
+            const container = document.createElement('div');
+            container.className = 'mermaid';
+            container.textContent = cleanText;
+            pre.replaceWith(container);
+            targets.push(container);
+          }
+        });
+
+        if (targets.length > 0) {
+          mermaid.initialize({
+            startOnLoad: false,
+            theme: 'default',
+            securityLevel: 'loose',
+          });
+          mermaid.run({ nodes: targets });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initMermaid);
+      } else {
+        initMermaid();
+      }
+    </script>
   </body>
 </html>
