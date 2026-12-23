@@ -1,0 +1,56 @@
+{
+  "updated_at": "2026-Q4",
+  "note": "示例结构化模板（每季度结合巨潮资讯、财报狗、IR 官网及公开法说会记录更新）",
+  "competitors": [
+    {
+      "name": "智邦科技 (Accton)",
+      "ticker": "2345.TW",
+      "positioning": "全球白盒高速交换机龙头",
+      "core_products": ["400G/800G/1.6T 数据中心交换机", "AI 加速卡与网络模块", "智算整机/机柜级互联"],
+      "global_factories": ["台湾（新竹/竹南）", "中国大陆（深圳）", "越南", "北美"],
+      "customer_focus": "北美头部云厂（Hyperscalers）与一线设备商",
+      "overseas_shift": "持续提升越南及非大陆产能占比，匹配北美交付与合规需求。",
+      "verify_link": "https://statementdog.com/"
+    },
+    {
+      "name": "天弘科技 (Celestica)",
+      "ticker": "CLS (NYSE/TSX)",
+      "positioning": "北美高端通信与 AI 服务器 EMS/ODM 头部",
+      "core_products": ["400G/800G 交换机 (CCS 业务)", "AI 服务器与机柜集成", "液冷与电源解决方案"],
+      "global_factories": ["泰国", "马来西亚（槟城/吉打）", "罗马尼亚", "墨西哥", "美国"],
+      "customer_focus": "北美超大规模云厂与高端网络芯片/设备客户",
+      "overseas_shift": "东南亚（泰国/马来）与墨西哥作为核心海外扩产基地。",
+      "verify_link": "https://www.celestica.com/investors"
+    },
+    {
+      "name": "华勤技术 (Huaqin)",
+      "ticker": "603296.SH",
+      "positioning": "多品类智能硬件与数据中心 ODM",
+      "core_products": ["通用/AI 服务器", "高速交换机", "超节点与整机柜交付"],
+      "global_factories": ["中国大陆（东莞/南昌等）", "越南", "印度", "墨西哥（规划/布局）"],
+      "customer_focus": "国内头部互联网云厂与全球科技客户",
+      "overseas_shift": "加速数据中心产品线导入，海外基地同步推进。",
+      "verify_link": "https://www.cninfo.com.cn/"
+    },
+    {
+      "name": "富士康 / 鸿海 (Foxconn)",
+      "ticker": "2317.TW",
+      "positioning": "全球最大 AI 服务器与机柜级代工龙头",
+      "core_products": ["L6/L10/L11 AI 服务器与液冷整机柜", "交换机与高速光/铜互联", "云端网络设备"],
+      "global_factories": ["中国大陆", "越南", "墨西哥", "美国（威斯康星/德州等）", "马来西亚"],
+      "customer_focus": "全球核心 GPU 生态与北美 Top 云厂",
+      "overseas_shift": "墨西哥与美国布局超大规模 AI 机柜总装产能，就近交付北美。",
+      "verify_link": "https://www.honhai.com/"
+    },
+    {
+      "name": "新华三 (H3C / 紫光股份)",
+      "ticker": "000938.SZ",
+      "positioning": "国内政企与运营商网络/算力主力厂商",
+      "core_products": ["800G 液冷智算交换机", "AI 服务器与全栈液冷方案", "园区与数据中心网络"],
+      "global_factories": ["中国大陆（杭州/成都等）", "海外本地化供应链协作"],
+      "customer_focus": "国内三大运营商、政企、金融与互联网客户",
+      "overseas_shift": "深耕国内信创与智算市场，同步拓展东南亚/中东等海外渠道。",
+      "verify_link": "https://www.cninfo.com.cn/"
+    }
+  ]
+}
