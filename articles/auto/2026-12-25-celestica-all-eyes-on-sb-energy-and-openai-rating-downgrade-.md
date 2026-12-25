@@ -1,0 +1,13 @@
+---
+title: "Celestica评级遭下调，市场聚焦SB Energy与OpenAI合作进展"
+date: "2026-12-25"
+source: "友商动态-天弘Celestica"
+category: "友商情报"
+original_url: "https://news.google.com/rss/articles/CBMiogFBVV95cUxOblZiQ1JRWFowdlBQQ3dSWUF6RHoxZWNNTUtreU5vUjREbGJYMkhONWh3dnVBZEZpd1Rvd3U2aWp4cndUWVpaV3B4Y1Awa3VyYkFPY0tnUXE4SC00MzktWDNVNWRYUEtlY09MTGtxVkgxaVhjQzRBbFlEakhDaVpyZVJockpYcjlXS0Q2dTg5bnF5bkJrN200NmJTcXpjYnZfQ2c?oc=5"
+---
+
+# Celestica评级遭下调，市场聚焦SB Energy与OpenAI合作进展
+
+近期，知名电子制造服务商天弘（Celestica，NYSE:CLS）遭遇机构评级下调。市场分析指出，公司未来的业务表现与估值走势正受到SB Energy与OpenAI相关合作项目的深度影响。作为AI基础设施与数据中心供应链的重要参与者，其后续的订单获取、产能交付以及大客户战略动向备受行业关注，成为评估AI基础设施硬件景气度的重要风向标。
+
+[阅读原文](https://news.google.com/rss/articles/CBMiogFBVV95cUxOblZiQ1JRWFowdlBQQ3dSWUF6RHoxZWNNTUtreU5vUjREbGJYMkhONWh3dnVBZEZpd1Rvd3U2aWp4cndUWVpaV3B4Y1Awa3VyYkFPY0tnUXE4SC00MzktWDNVNWRYUEtlY09MTGtxVkgxaVhjQzRBbFlEakhDaVpyZVJockpYcjlXS0Q2dTg5bnF5bkJrN200NmJTcXpjYnZfQ2c?oc=5)
