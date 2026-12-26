@@ -1,0 +1,13 @@
+---
+title: "东吴证券维持华勤技术买入评级 预计2027年超节点收入有望翻倍增长"
+date: "2026-12-26"
+source: "友商动态-华勤技术"
+category: "友商情报"
+original_url: "https://news.google.com/rss/articles/CBMipgFBVV95cUxQX2JFd2FZU2N0NWZWdDdxZFdyLWRjLTROaTlDQ0Jwb3VlMFpDSUZLQ2VPNmxXZXdlZjNjNk1oZ29DZ3E5V2VseDhxalNzZGo3S2VhakFhQzJMWWg5R3YySWtIRFk2TmdNR09vMWtyRmhXTkpNNWVSXzVXTHVkRlY0NV9Ia3F3VENUSzJDb21iXzAtUWVaaS1tcUN6azlnaTlZS2drTTZ3?oc=5"
+---
+
+# 东吴证券维持华勤技术买入评级 预计2027年超节点收入有望翻倍增长
+
+东吴证券近日发布研报指出，维持对华勤技术的“买入”评级。该机构基于对公司业务发展的深入分析与市场前景预测，预计华勤技术在超节点领域的收入在2027年有望实现翻倍增长。这一预期展现了机构对该公司在相关技术与市场布局方面增长潜力的认可，反映出其未来业务拓展的积极趋势。
+
+[阅读原文](https://news.google.com/rss/articles/CBMipgFBVV95cUxQX2JFd2FZU2N0NWZWdDdxZFdyLWRjLTROaTlDQ0Jwb3VlMFpDSUZLQ2VPNmxXZXdlZjNjNk1oZ29DZ3E5V2VseDhxalNzZGo3S2VhakFhQzJMWWg5R3YySWtIRFk2TmdNR09vMWtyRmhXTkpNNWVSXzVXTHVkRlY0NV9Ia3F3VENUSzJDb21iXzAtUWVaaS1tcUN6azlnaTlZS2drTTZ3?oc=5)
