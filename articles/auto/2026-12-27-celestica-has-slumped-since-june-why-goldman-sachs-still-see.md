@@ -1,0 +1,13 @@
+---
+title: "高盛维持天弘（Celestica）买入评级，看好其未来增长潜力"
+date: "2026-12-27"
+source: "友商动态-天弘Celestica"
+category: "友商情报"
+original_url: "https://news.google.com/rss/articles/CBMingFBVV95cUxPR3hQOTNZV2NOYVV6dERDS3BtT0VEMUhpWkUzdHd2VDlsSHhoeU1lVWdCUGFUdnRvQlUyd1FPY3hUZktkS01wejUxQTA5blJLNTZCdlJPbnFxcWVwM2VEcmFxeFVNLVZmTnowSW5LT1Bad1Q0YldYSkxvT1lBRUgzZ3FDSUlhenFoVFI5RDJBS1lEQUN2aEF4OXFiSDM2QQ?oc=5"
+---
+
+# 高盛维持天弘（Celestica）买入评级，看好其未来增长潜力
+
+尽管天弘（Celestica）股价自6月以来出现回落，但高盛分析师依然对其保持乐观，认为该公司的潜在上升空间可达52%。作为重要的电子制造服务与供应链合作伙伴，天弘在数据中心、AI基础设施等领域的业务布局持续受到市场关注，其后续财务表现与技术交付能力被视为评估相关产业链景气度的重要参考指标之一。
+
+[阅读原文](https://news.google.com/rss/articles/CBMingFBVV95cUxPR3hQOTNZV2NOYVV6dERDS3BtT0VEMUhpWkUzdHd2VDlsSHhoeU1lVWdCUGFUdnRvQlUyd1FPY3hUZktkS01wejUxQTA5blJLNTZCdlJPbnFxcWVwM2VEcmFxeFVNLVZmTnowSW5LT1Bad1Q0YldYSkxvT1lBRUgzZ3FDSUlhenFoVFI5RDJBS1lEQUN2aEF4OXFiSDM2QQ?oc=5)

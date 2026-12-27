@@ -1,0 +1,13 @@
+---
+title: "深度分析显示天弘（Celestica）具备潜在投资价值"
+date: "2026-12-27"
+source: "友商动态-天弘Celestica"
+category: "友商情报"
+original_url: "https://news.google.com/rss/articles/CBMitAFBVV95cUxOWXJVMXRXb2JwbGxmTUhtYTlBUENhRnczcWY0a1RQd0FxbmlfdzVRc1ZGWHUwVDRyTEtWVGR3c3k1ajhjMkE0c3JmUnBDWjVoWnU5by1HVDRLY1RMdVd0ay1IOXo1V1U5cHpQUjU5dVJXUnZxWGtaQjhUR29RODdLejFfVGdNb3BwRmxEa2xyVEtGUlZ0TmQ1XzFJcjZJdlAzeEk1d2hpZ3EtYkh5V2RfQWtrc2o?oc=5"
+---
+
+# 深度分析显示天弘（Celestica）具备潜在投资价值
+
+近日，财经分析机构GuruFocus对电子制造服务与供应链巨头天弘（Celestica，代码CLS）的真实价值进行了深度探讨。分析表明，随着其在先进制造、数据中心及相关基础设施领域的持续布局，该公司的市场估值可能呈现出适度低估的状态。作为核心硬件与供应链服务商，天弘的业务表现对评估当前全球AI硬件基础设施建设与供应链成本具有一定的行业参考价值。
+
+[阅读原文](https://news.google.com/rss/articles/CBMitAFBVV95cUxOWXJVMXRXb2JwbGxmTUhtYTlBUENhRnczcWY0a1RQd0FxbmlfdzVRc1ZGWHUwVDRyTEtWVGR3c3k1ajhjMkE0c3JmUnBDWjVoWnU5by1HVDRLY1RMdVd0ay1IOXo1V1U5cHpQUjU5dVJXUnZxWGtaQjhUR29RODdLejFfVGdNb3BwRmxEa2xyVEtGUlZ0TmQ1XzFJcjZJdlAzeEk1d2hpZ3EtYkh5V2RfQWtrc2o?oc=5)
