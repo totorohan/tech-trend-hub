@@ -1,0 +1,13 @@
+---
+title: "Celestica股价因AI需求强劲在一周内上涨21%"
+date: "2026-12-28"
+source: "友商动态-天弘Celestica"
+category: "友商情报"
+original_url: "https://news.google.com/rss/articles/CBMimAFBVV95cUxORnRZME9wb2duZ1JDMm1rNDFkME1iTV9oZGRnYWU5M29GRkZBdmVfMjA2X1U1cndPV3d3ZDZLZVhsU1YxdFRJUlJ3VWJobHVzSnRhT3JwSEZDNjhhUjNzaXZUX3JmVlRmd19PTUZiSDZWb1hPaEhKTXdzN0FDcFNXX25EdDAwVUY4RUdrNFFoRC1vNXJaTU14Zg?oc=5"
+---
+
+# Celestica股价因AI需求强劲在一周内上涨21%
+
+受同行捷普（Jabil）看好人工智能领域客户群体进一步扩大的利好消息推动，电子制造服务商天弘（Celestica）股价在过去一周内录得21%的涨幅。近期市场对AI基础设施及相关供应链的需求持续增长，带动了整个硬件制造板块的关注度。业内分析认为，这一市场表现反映出AI相关硬件订单正在向更广泛的客户群体渗透，相关供应链企业的业务前景受到持续看好。
+
+[阅读原文](https://news.google.com/rss/articles/CBMimAFBVV95cUxORnRZME9wb2duZ1JDMm1rNDFkME1iTV9oZGRnYWU5M29GRkZBdmVfMjA2X1U1cndPV3d3ZDZLZVhsU1YxdFRJUlJ3VWJobHVzSnRhT3JwSEZDNjhhUjNzaXZUX3JmVlRmd19PTUZiSDZWb1hPaEhKTXdzN0FDcFNXX25EdDAwVUY4RUdrNFFoRC1vNXJaTU14Zg?oc=5)
