@@ -1,0 +1,13 @@
+---
+title: "天弘股价上涨：AI基础设施需求与先进制造支撑增长前景"
+date: "2026-12-29"
+source: "友商动态-天弘Celestica"
+category: "友商情报"
+original_url: "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQN3VjY0prSGd2TWFIUFpkblJrc2ZnZDdWRHBEREZ6aXBOTDdQVUZBWU9EUEFkTjZSU0RtQ05pTU4zODBINnZqVXJid1lEU0JBdGVxMUdmajM4NDY4NU9md2FWdjB6MjYtcUQtMnV3b0hQMWliWGxWMU93a1Y3eWJ4Ukw1RHZ5ZGUzcVluNTZJRGcteTFSX0ZpQ0J6NXlONGlpX2pWUlJaQUQ4NGNiYndnOV9HTUFRbFJmandIRV9DaHR5cFdieFpkbW1lX3hkaE1sM3RPYUMwYWc3R2VK?oc=5"
+---
+
+# 天弘股价上涨：AI基础设施需求与先进制造支撑增长前景
+
+近日，受人工智能基础设施强劲需求以及先进制造业持续发展的推动，天弘（Celestica，TSX: CLS）股价实现上涨。市场分析指出，在AI浪潮带动下，相关硬件制造与供应链服务商的业务增长预期得到进一步支撑，行业整体发展前景向好。这一趋势反映出市场对AI底层基础设施建设和高效供应链支持的高度关注，相关制造企业的核心业务正迎来良好的发展机遇。
+
+[阅读原文](https://news.google.com/rss/articles/CBMi3AFBVV95cUxQN3VjY0prSGd2TWFIUFpkblJrc2ZnZDdWRHBEREZ6aXBOTDdQVUZBWU9EUEFkTjZSU0RtQ05pTU4zODBINnZqVXJid1lEU0JBdGVxMUdmajM4NDY4NU9md2FWdjB6MjYtcUQtMnV3b0hQMWliWGxWMU93a1Y3eWJ4Ukw1RHZ5ZGUzcVluNTZJRGcteTFSX0ZpQ0J6NXlONGlpX2pWUlJaQUQ4NGNiYndnOV9HTUFRbFJmandIRV9DaHR5cFdieFpkbW1lX3hkaE1sM3RPYUMwYWc3R2VK?oc=5)
