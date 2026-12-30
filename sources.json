@@ -80,6 +80,11 @@
       "url": "https://www.servethehome.com/feed/"
     },
     {
+      "name": "SemiAnalysis",
+      "category": "数据中心",
+      "url": "https://newsletter.semianalysis.com/feed/"
+    },
+    {
       "name": "The Next Platform",
       "category": "AI与算力架构",
       "url": "https://www.nextplatform.com/feed/"
