@@ -1,0 +1,13 @@
+---
+title: "Plexus面临零部件供应约束下的营收增长挑战"
+date: "2026-12-30"
+source: "友商动态-天弘Celestica"
+category: "友商情报"
+original_url: "https://news.google.com/rss/articles/CBMitwFBVV95cUxObHZkM1JRTHM5dHJKaF9nTDBWcnh3V3AyS1BUWlFtRkI1bFRhTFY4cEJXRjFIdTFwZFhTN3RHU0pSbFFhTXdSM1p0eFBiZXV1MHJCUDhYWUFhX05IUVNic1JMeTJ2dl9jTkp6VFB0MmV1NnpEcWxLZEw2UHRlYk9WS2pSZkxLaktlRFUwX25sNlBoNExDVHpWeDhpWWdNMWFvSUFFSlZwTDAtX1ZZdkNmSVZyQUVseHc?oc=5"
+---
+
+# Plexus面临零部件供应约束下的营收增长挑战
+
+近期市场分析聚焦电子制造服务（EMS）供应商Plexus，探讨其在当前全球供应链持续面临零部件短缺和约束的背景下，能否实现营业收入的持续增长。随着电子元器件供应紧张局势对各类硬件制造企业的生产交付节奏产生深远影响，Plexus的供应链管理能力、产能消化进度以及订单转化为实际营收的表现备受业界与投资者关注，这也折射出整个电子制造与供应链生态在复杂宏观环境下的适应与发展状况。
+
+[阅读原文](https://news.google.com/rss/articles/CBMitwFBVV95cUxObHZkM1JRTHM5dHJKaF9nTDBWcnh3V3AyS1BUWlFtRkI1bFRhTFY4cEJXRjFIdTFwZFhTN3RHU0pSbFFhTXdSM1p0eFBiZXV1MHJCUDhYWUFhX05IUVNic1JMeTJ2dl9jTkp6VFB0MmV1NnpEcWxLZEw2UHRlYk9WS2pSZkxLaktlRFUwX25sNlBoNExDVHpWeDhpWWdNMWFvSUFFSlZwTDAtX1ZZdkNmSVZyQUVseHc?oc=5)

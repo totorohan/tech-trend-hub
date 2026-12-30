@@ -1,0 +1,13 @@
+---
+title: "分析指出Celestica凭借AI业务优势展现出强劲增长潜力"
+date: "2026-12-30"
+source: "友商动态-天弘Celestica"
+category: "友商情报"
+original_url: "https://news.google.com/rss/articles/CBMimAFBVV95cUxNMTJWU2FueFNkT1Qzazk3eFFkdTZHeGVZUTBKRlNCMjFHU2lMMTRITkQyR2hEMUxDNVZwUFFVMTVNNWtnSG5jd1puT2F4cmVQc0EwMFpGX3J0WkN5M3pqS3ZBQU5yUmlOanoyUzlsUUotYmlzWHNFVEUyamxJQUVXejdLVk1YaWo3QjNWb2ZjR2VCdlhlUVVLQQ?oc=5"
+---
+
+# 分析指出Celestica凭借AI业务优势展现出强劲增长潜力
+
+近期资本市场分析指出，电子制造服务巨头天弘（Celestica）在人工智能领域的护城河不断加深，其业务扩展和技术布局为其在AI基础设施及数据中心供应链中奠定了重要地位。相关评估认为，公司当前的业务增长势头与市场估值之间存在显著关联，引发了业界对其在AI硬件制造领域长期发展潜力的广泛关注。
+
+[阅读原文](https://news.google.com/rss/articles/CBMimAFBVV95cUxNMTJWU2FueFNkT1Qzazk3eFFkdTZHeGVZUTBKRlNCMjFHU2lMMTRITkQyR2hEMUxDNVZwUFFVMTVNNWtnSG5jd1puT2F4cmVQc0EwMFpGX3J0WkN5M3pqS3ZBQU5yUmlOanoyUzlsUUotYmlzWHNFVEUyamxJQUVXejdLVk1YaWo3QjNWb2ZjR2VCdlhlUVVLQQ?oc=5)
