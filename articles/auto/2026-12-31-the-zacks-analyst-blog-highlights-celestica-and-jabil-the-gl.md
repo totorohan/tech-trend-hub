@@ -1,0 +1,13 @@
+---
+title: "Zacks分析师报告关注天弘与捷普的业务表现"
+date: "2026-12-31"
+source: "友商动态-天弘Celestica"
+category: "友商情报"
+original_url: "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQc0ZuWTdFV2U1c1ZVNF94b1ppVl84dnJuQXROeUJYN1FzVVIweFNVX05xbl9zTGIwSjc5b0tMenJhTkFESndpUGJRT0VLQmg5N2hzNF80NTVxRXIyQVVFN3RNRDVSdzk2eTYtQno1ZDltZkVUY1o5dkNYbVhOOGh0TG5RWkxjUFZicXVvMktVakxsX3RGcnJVZTZOV0ZiU0pLUkZMUlQzbHMzSHUzeGR3TkVOOFJCSTdfRy1BR0FzbXpnMnNyRmlaOF9xbFRGQ2UxaUw4?oc=5"
+---
+
+# Zacks分析师报告关注天弘与捷普的业务表现
+
+近日，知名分析机构Zacks发布专栏博客，重点关注并分析了电子制造服务巨头天弘（Celestica）与捷普（Jabil）的市场表现与业务动向。作为全球主要的电子制造与供应链服务商，两家公司在当前AI基础设施建设、数据中心硬件需求增长以及全球供应链重组的背景下，其产能布局、订单交付能力及财务健康状况持续受到行业与资本市场的广泛关注，成为评估电子硬件制造板块风向的重要参考指标。
+
+[阅读原文](https://news.google.com/rss/articles/CBMi0wFBVV95cUxQc0ZuWTdFV2U1c1ZVNF94b1ppVl84dnJuQXROeUJYN1FzVVIweFNVX05xbl9zTGIwSjc5b0tMenJhTkFESndpUGJRT0VLQmg5N2hzNF80NTVxRXIyQVVFN3RNRDVSdzk2eTYtQno1ZDltZkVUY1o5dkNYbVhOOGh0TG5RWkxjUFZicXVvMktVakxsX3RGcnJVZTZOV0ZiU0pLUkZMUlQzbHMzSHUzeGR3TkVOOFJCSTdfRy1BR0FzbXpnMnNyRmlaOF9xbFRGQ2UxaUw4?oc=5)

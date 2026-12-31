@@ -1,0 +1,13 @@
+---
+title: "分析机构指出天弘（Celestica）当前股价与其盈利能力相比存在低估"
+date: "2026-12-31"
+source: "友商动态-天弘Celestica"
+category: "友商情报"
+original_url: "https://news.google.com/rss/articles/CBMimgFBVV95cUxNdGtMYm9zQWlsLWFaMTdRZ1VvQzdtc19rUDBNT1ZnWEx6VjQxN2Exc0drLU1JNnpJRm9SQVk3Mkg2OTRxOXJFWXdtZE9GQ2s5OFc1THVoREdrQnN1NjZTeFhBYmpUb05KQTJBTzJpUWJ1THA1Ykw0Q3doX0Vha1A2ZEdHTUt0el9QQzFUazlsYi1vcUZBSHBVVEpn?oc=5"
+---
+
+# 分析机构指出天弘（Celestica）当前股价与其盈利能力相比存在低估
+
+根据雅虎财经发布的市场分析报告，电子制造服务与供应链巨头天弘（Celestica，TSX:CLS）目前的股票价格与其强劲的盈利能力相比显得估值偏低。作为AI基础设施、数据中心及通信硬件的重要制造与技术服务商，其潜在的财务表现和盈利基础引发了市场关注。该评估反映了资本市场对天弘在当前科技硬件供应链中核心地位及其创收能力的重新审视。
+
+[阅读原文](https://news.google.com/rss/articles/CBMimgFBVV95cUxNdGtMYm9zQWlsLWFaMTdRZ1VvQzdtc19rUDBNT1ZnWEx6VjQxN2Exc0drLU1JNnpJRm9SQVk3Mkg2OTRxOXJFWXdtZE9GQ2s5OFc1THVoREdrQnN1NjZTeFhBYmpUb05KQTJBTzJpUWJ1THA1Ykw0Q3doX0Vha1A2ZEdHTUt0el9QQzFUazlsYi1vcUZBSHBVVEpn?oc=5)
