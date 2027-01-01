@@ -1,0 +1,13 @@
+---
+title: "摩根大通预测TPU需求量达950万颗，Celestica业务迎重大机遇"
+date: "2027-01-01"
+source: "友商动态-天弘Celestica"
+category: "友商情报"
+original_url: "https://news.google.com/rss/articles/CBMioAFBVV95cUxQeWtwWmowN1RiVFhmVFkyaFY3SG9TeVFkRXlwbDdBellOZEFHanBnbGpoY1JFS24tYldSaDM2ODFNNGZKNWdxem50M0RVc08wQWNiR0pIUXl1bndiODkyNFlhdTQ1eFNKdDgwZWFzbWxDY1hlM21ZLUJJLW9YVzVXOTVBV0c3Ry1tMUpIY3A4eDNLOFZkX2RWTlNDOFM0VTVU?oc=5"
+---
+
+# 摩根大通预测TPU需求量达950万颗，Celestica业务迎重大机遇
+
+根据摩根大通的最新预测，谷歌TPU的需求量预计将达到950万颗。行业分析指出，作为关键的硬件制造与供应链合作伙伴，天弘（Celestica）在该庞大预测规模中承载了巨大的业务量，其在AI基础设施与数据中心供应链中的市场表现及营收前景备受行业关注。
+
+[阅读原文](https://news.google.com/rss/articles/CBMioAFBVV95cUxQeWtwWmowN1RiVFhmVFkyaFY3SG9TeVFkRXlwbDdBellOZEFHanBnbGpoY1JFS24tYldSaDM2ODFNNGZKNWdxem50M0RVc08wQWNiR0pIUXl1bndiODkyNFlhdTQ1eFNKdDgwZWFzbWxDY1hlM21ZLUJJLW9YVzVXOTVBV0c3Ry1tMUpIY3A4eDNLOFZkX2RWTlNDOFM0VTVU?oc=5)

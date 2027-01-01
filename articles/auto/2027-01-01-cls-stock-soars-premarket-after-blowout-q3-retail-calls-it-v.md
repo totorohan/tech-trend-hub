@@ -1,0 +1,13 @@
+---
+title: "天弘第三季度财报超预期，高管看好AI超级周期"
+date: "2027-01-01"
+source: "友商动态-天弘Celestica"
+category: "友商情报"
+original_url: "https://news.google.com/rss/articles/CBMizAFBVV95cUxNd0FWRGlpVFhRSnJndU8xeEdpU0h3MHN6dEIxLTVaNlFDaXBMY0kwMzhMd3dDRlpINy1td2dIX3VHa044a2lYZXNveV9rY2NvMzZXaXBmamZfNmpnMFBrbXpEQVBpcFhVblgyZktGREk0QjIteHFURGhHbzhmQ000QjFYLXBpeTdmYVdST3BnTlE1Y1AtLUdfQkxjUm5ja1VxQ2lrUzJBVXBqSDNmT1BaNTJjY2VpZjFrMFBUbFpOR0wxTk5abWZnZ0ZpcWs?oc=5"
+---
+
+# 天弘第三季度财报超预期，高管看好AI超级周期
+
+电子制造服务商天弘（Celestica）公布了表现强劲的第三季度财务报告，推动其盘前股价大幅飙升。公司管理层在财报中表示，当前正处于人工智能（AI）硬件需求的“超级周期”之中。由于其在AI数据中心基础设施和供应链中的关键作用，该季度的强劲业绩与对未来的乐观预期受到了市场的广泛关注与积极评估。
+
+[阅读原文](https://news.google.com/rss/articles/CBMizAFBVV95cUxNd0FWRGlpVFhRSnJndU8xeEdpU0h3MHN6dEIxLTVaNlFDaXBMY0kwMzhMd3dDRlpINy1td2dIX3VHa044a2lYZXNveV9rY2NvMzZXaXBmamZfNmpnMFBrbXpEQVBpcFhVblgyZktGREk0QjIteHFURGhHbzhmQ000QjFYLXBpeTdmYVdST3BnTlE1Y1AtLUdfQkxjUm5ja1VxQ2lrUzJBVXBqSDNmT1BaNTJjY2VpZjFrMFBUbFpOR0wxTk5abWZnZ0ZpcWs?oc=5)
